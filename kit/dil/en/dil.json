@@ -146,6 +146,13 @@
     "rol.bulunamadi": "No session starting with \"{hedef}\" was found. Run the tool with no words to see the list.",
     "rol.yazildi": "Role recorded: {kimlik} → {rol} (before: {onceki}).",
     "rol.yazilamadi": "The role could not be written: {yol}",
+    "onay.okunamadi": "The settings file could not be read: {yol}",
+    "onay.sorulur": "asked in: {kim}",
+    "onay.bos": "(the list is empty: no command asks for approval)",
+    "onay.baslik": "Approval list (the commands the user is asked about every time):",
+    "onay.kullanim": "To remove an item, THE USER runs: node .claude/teke/araclar/onay.js --remove <number>",
+    "onay.gecersiz": "Nothing was removed: after --remove, write a number from the list (1 - {n}).",
+    "onay.cikti": "Removed: \"{ad}\". This command no longer asks. The list now:",
 
     "saglik.gecti": "PASS",
     "saglik.kaldi": "FAIL",

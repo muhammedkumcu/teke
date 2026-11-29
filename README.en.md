@@ -12,7 +12,7 @@ It writes down your decisions, the questions waiting on you and the lessons lear
 
 <br>
 
-![Version](https://img.shields.io/badge/version-2.3.1-D97706?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.3.2-D97706?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-2563EB?style=for-the-badge)
 
 [Türkçe](README.md) · **English**
@@ -148,7 +148,7 @@ It is used in a project that is just starting and in one that has been running f
 |:--|:--|
 | **You are just starting** | It creates the record documents. You go straight to work. |
 | **You have code but no written setup** | It creates the record documents. In the first task the orchestrator reads the code and writes the project's description and commands itself. |
-| **You have your own rules and documents** | Your documents are not moved and their names do not change. Your rules come before Teke's. If the two conflict, the orchestrator shows you and you decide. |
+| **You have your own rules and documents** | Your documents are not moved and their names do not change. The mechanisms you built yourself (a task board, quality gates and the like) stay; Teke does not replace them, it is added beside them. Your rules come before Teke's. Where both do the same job, the orchestrator shows you which one would stay and you decide. |
 | **A running project with open sessions** | Before installing, the orchestrator asks how you work today: which session deploys, who writes the records. Your open sessions are not closed; each one's role is recorded and they carry on from where they were. |
 | **Teke is already installed** | You say "Update Teke". Your settings and documents are kept. |
 | **The repository belongs to someone else** | You say so when installing. Teke's files do not go into the repository; they stay only on your computer. Your record documents then live in a `.teke/` folder. |
@@ -272,7 +272,7 @@ If one of the scripts fails, your work does not stop. You can switch off a scrip
 
 <br>
 
-The settings are in `.claude/teke/ayar.json` (*ayar* means "setting"). To change one, telling the orchestrator is enough; you can also edit the file by hand. An update keeps your settings. The key names are Turkish; this table says what each one is.
+The settings are in `.claude/teke/ayar.json` (*ayar* means "setting"). To change one, telling the orchestrator is enough; you can also edit the file by hand. The one exception is taking an item off the approval list: the orchestrator cannot lift its own limit, so it gives you the ready command and you run it. An update keeps your settings. The key names are Turkish; this table says what each one is.
 
 | Setting | What is it for? | Starting value |
 |:--|:--|:--|
@@ -316,7 +316,7 @@ You can change the language of an installed project later; telling the orchestra
 |:--|:--|
 | `SETUP.md`, `KURULUM.md` | The instructions the installing session follows (English, Turkish) |
 | `kit/kancalar/` | The scripts that run on their own, as hooks (shared by both languages) |
-| `kit/araclar/` | The tools: installer, health check, maintenance, lesson scan, silence watch, role tool, tests (shared by both languages) |
+| `kit/araclar/` | The tools: installer, health check, maintenance, lesson scan, silence watch, role tool, approval tool, tests (shared by both languages) |
 | `kit/ayarlar/` | The starting settings |
 | `kit/dil/en/` | The English texts: the rules file, three skills, five helpers, document templates, and the translation of the scripts' messages (`dil.json`) |
 | `kit/dil/tr/` | The same in Turkish |

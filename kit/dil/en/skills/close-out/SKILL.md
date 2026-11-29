@@ -6,6 +6,8 @@ argument-hint: <task name>
 
 Task: $ARGUMENTS
 
+If the project's `CLAUDE.md` adds steps to closing a task (a board card, a quality gate, a check after a deploy and the like), they are part of this close-out too; do them together with the steps below.
+
 1. **Read the report:** "## Report" at the end of the brief. Check whether the skill list in the first line matches the brief and whether the target has shrunk. If it says `COMPACT NEEDED`, tell the user on the first line.
 2. **Verify with your own eyes.** A report is not evidence.
    - Code: look at the diff (`git diff`, `git log`), run the test or the app yourself or see its output. If something the user will see changed, see it running.

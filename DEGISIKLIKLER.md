@@ -1,5 +1,12 @@
 # Değişiklikler
 
+## 2.3.2 — ilk süren proje kurulumundan çıkan dersler
+Küçük bir sürüm: süren bir projeye yapılan ilk gerçek kurulumda takılan yerler ve işe yarayan yöntem kurulum belgesine işlendi.
+- **Onay aracı (`onay.js`).** Onay listesini numaralarıyla gösterir. Listeden madde çıkarmak bir sınırı kaldırmaktır; bunu oturum yapmaz, komutu kullanıcıya verir, kullanıcı çalıştırır (`--cikar <numara>`). Madde eklemek ve desen daraltmak eskisi gibi orkestratörün işidir.
+- **Kurulum belgesi, 5. bölüm.** Kurmadan önce uyum tablosu çıkarılır. Projenin kitte karşılığı olmayan düzenekleri (iş panosu, kalite kapıları gibi) yerinde kalır ve kitin adımlarına bağlanır. İkisinin de yaptığı işte tek düzenek kalır: elle yapılanın yerine kitin betiği geçer; projenin daha kapsamlı, ölçülmüş ya da kullanıcının bilerek kurduğu düzeneği yerinde kalır. Sonuç tek düzendir. `is-kapat` ve `devir` becerileri projenin `CLAUDE.md`'de yazdığı ek adımları da uygular. Var olan oturumlara rol satırıyla başlayan bir tanışma mesajı gönderilir ve cevabı doğrulanır. Kit kurulmadan önce açılmış oturumlar için uygulamanın yeniden açılması istenir. Ayrı çalışma ağacındaki oturum için üç kural yazıldı. Geçici klasörde duran kayıtlar önce kalıcı yere kopyalanır. Son adım pilot iştir.
+- **Kurulum belgesi, 6. bölüm.** Süren projede kullanıcıya önce ve sonra tablosu, neye dokunulduğu ve hiçbir belgenin silinmediği sorulmadan söylenir.
+- **Rapor şablonu.** İşi yapan oturum raporuna "kayıt için" satırı yazar: durum belgesinde değişecek sayı ya da sürüm ve varsa ders adayı. Ders taraması yalnız kullanıcının mesajlarına baktığı için oturumun kendi öğrendiği kayboluyordu.
+
 ## 2.3.1 — süren projeye kurulum
 Uzun süredir süren, açık oturumları olan projelere kurulumda ortaya çıkan açıkları kapatır.
 - **Rol kayıtla belirlenir.** Kit kurulmadan önce açılmış oturumun ilk mesajı görülemiyorsa rol tahmin edilip kalıcı yazılmaz: oturuma rolünün kayıtlı olmadığı ve hangi komutla kaydedeceği söylenir. Yeni araç `rol.js` oturumları listeler ve rol yazar. İlk mesajı başka oturumdan gelen oturum kod oturumu sayılır; ilk satırı `ROL:` olan mesaj yanlış çıkarılmış rolü düzeltir. Öteki oturumdan gelen rapor da, kullanıcının orkestratöre yazdığı mesajda geçen `DEVİR:` ve `ROL:` satırları da orkestratörün rolünü değiştirmez.

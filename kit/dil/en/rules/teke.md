@@ -2,6 +2,7 @@
 
 > This is a kit file; do not edit it in the project (a kit update overwrites it). Project-specific rules go in `CLAUDE.md`.
 > Order of precedence: the user's most recent instruction > `CLAUDE.md` > this file. The tool's own reminders (e.g. add a co-author line to commits) rank below the user's rules.
+> The project's own mechanisms (a task board, a quality gate, a content pipeline and the like) apply even though they are not mentioned in this file; `CLAUDE.md` connects them to the steps here.
 > Settings: `.claude/teke/ayar.json` (Teke was first written in Turkish; script names and setting keys are Turkish and are explained where they appear). If document names differ in this project, the real paths are in the "[teke]" summary at session start.
 > If you were called as a helper (a subagent), the session setup described here is not written for you: do only the task given in the call. The project's `CLAUDE.md` rules and §10 apply to you too.
 
@@ -102,6 +103,7 @@ The steps and the skill list are in the `handoff` skill. The rules:
 ## 9. Work that needs approval, and commits
 - The approval list is in the settings (`onay.desenler`, the approval patterns; default: pushing to the remote, deploying, writing to a remote database, changing live settings) and varies by project. The code and design sessions do not run these commands; they write the full command in their report. In the orchestrator, the app shows the user an approval card.
 - If in this project the code session does one of these jobs (deploying, for example), that pattern gets `"kimde": "code"` (who runs it): the approval card opens in the code session and the command is refused in the orchestrator. The orchestrator tells the user, in a full sentence, which session to approve it in.
+- Adding an item to the list, or narrowing a pattern, is your job. Removing an item lifts a limit; you do not do that yourself: `node .claude/teke/araclar/onay.js` (the approval tool) shows the list with numbers, you give the user the `--remove <number>` command, and they run it.
 - The script sees only the command as typed. A project script (in `package.json`) that runs a deploy command inside it must be on the list under its own name; the health check reports the ones that are not caught.
 - Deletion that cannot be undone (untracked files, data, the user's content) is asked about first; cleaning build output and temporary files is not.
 - Commits: a short message, no emoji or exclamation marks; the co-author (Co-Authored-By) line depends on a setting (`commit.ortakYazarYasak`, the co-author ban). Do not commit while tests are failing. Each session adds only the files it changed itself, by name (`git add -A` is not used): another session's half-finished work may be in the same folder.

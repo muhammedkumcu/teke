@@ -6,6 +6,8 @@ argument-hint: <task name>
 
 Task: $ARGUMENTS
 
+If the project's `CLAUDE.md` sets extra conditions for handing over work (a quality gate, required reading, visual verification and the like), write them into the brief too.
+
 If document paths differ in this project, the paths in the "[teke]" summary at session start apply. If the session tools are not loaded, load them with a tool search first: `mcp__ccd_session__start_session`, `SendMessage`, `mcp__ccd_session_mgmt__get_usage`, `mcp__ccd_session_mgmt__get_session`, `mcp__ccd_session_mgmt__set_session_effort`, `mcp__ccd_session_mgmt__list_sessions`, `mcp__ccd_host__request_keep_awake`.
 
 1. **Check decisions and words.** Find the decisions this task rests on in the decision log. If a matter has no decision yet, or a remark of the user's is unclear about what it refers to, STOP and ask the user first.

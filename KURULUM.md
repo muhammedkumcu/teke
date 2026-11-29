@@ -41,26 +41,34 @@ Kit dosyalarını tek commit'le kaydet (git dışı kurulumda commit yok).
 - Kullanıcının kendi yaptığı bir adım bu sürümle değiştiyse (ör. compact sonrası artık metin yapıştırılmıyor) kullanıcıya bir kez, açıkça söyle.
 
 ## 5. Kendi düzeni olan, süren projede
-İlke: **çalışan düzen bozulmaz.** Projenin kendi `CLAUDE.md`'si kit kuralından üstündür; hiçbir belge taşınmaz ya da yeniden adlandırılmaz. Kitin betikleri ve kural dosyası ise kurulduğu anda çalışmaya başlar: komutları denetler, açılışta durum belgesini yükler, oturumlara rol verir. Bu yüzden sıra önemlidir.
+İlke: **çalışan düzen bozulmaz.** Projenin kendi `CLAUDE.md`'si kit kuralından üstündür; hiçbir belge taşınmaz ya da yeniden adlandırılmaz. Projenin kitte karşılığı olmayan düzenekleri yerinde kalır: kit onların yanına eklenir, yerine geçmez. Kitin betikleri ve kural dosyası ise kurulduğu anda çalışmaya başlar: komutları denetler, açılışta durum belgesini yükler, oturumlara rol verir. Bu yüzden sıra önemlidir.
 
 **Kurucuyu çalıştırmadan önce**
 1. **Uygun an:** süren iş, gönderilmemiş iş tarifi, compact bekleyen oturum ya da kullanıcının cevap vermek üzere olduğu karar varken kurma. Yayın gününde kurma.
-2. **Durum belgesi güncel mi:** betikler onu her açılışta "kaldığımız yer" diye yükler. Bayatsa önce güncelle; canlı durum bir hafıza notunda duruyorsa belgeye taşı.
-3. **Kullanıcıya sor** (kurulumla davranışı değişen işler; hepsini tek seferde, bugünkü düzeni önererek):
+2. **Durum belgesi güncel mi:** betikler onu her açılışta "kaldığımız yer" diye yükler. Bayatsa önce güncelle; canlı durum bir hafıza notunda duruyorsa belgeye taşı. Kullanıcının yazılı cevapları ya da iş tarifleri yalnız geçici bir klasörde duruyorsa önce kalıcı bir yere kopyala (taşıma: başka oturumun notu eski yola bağlı olabilir).
+3. **Uyum tablosu** (kurmadan önce çıkar, kullanıcıya göster). Projenin kendi düzenini çıkar: kuralları, belgeleri, betikleri, yardımcıları, alışkanlıkları. Kitle karşılaştır; her satır üç türden biridir:
+   - **Kitte karşılığı yok** (iş panosu, yol haritası, kalite kapıları, içerik hattı, ölçülmüş yardımcılar gibi): olduğu gibi kalır. Kitin hangi adımına bağlanacağını yaz (örnek: iş kapanışında pano kartı da işaretlenir; iş tarifine kalite kapısı da yazılır).
+   - **İkisi de yapıyor** (compact notu, bağlam ölçümü, iş verme ve rapor biçimi, kayıt, inceleme, onay): aynı işi iki düzenek yapmaz, biri kalır. Ölçü: elle yapılan işi kit betikle yapıyorsa kitinki kalır; projenin düzeneği daha kapsamlıysa, ölçülmüşse ya da kullanıcının bilerek verdiği bir kararsa projeninki kalır, kitin o parçası kapatılır ya da istisna olarak yazılır. Her satıra hangisinin kalacağını ve nedenini yaz.
+   - **Projede yok:** kitle gelir.
+
+   Kullanıcının göreceği ya da yapacağı bir şeyi değiştiren satırları ve emin olamadıklarını sor (hepsini tek seferde, önerinle); gerisine sen karar ver. Sonuç tek düzendir: her konuda tek kural. Sık çıkan sorular:
    - Yayını ve uzak veritabanı komutlarını bugün hangi oturum çalıştırıyor? Kod oturumuysa o desenlere `"kimde": "kod"` yazılır.
-   - Uzak depoya gönderme her seferinde sorulsun mu? Kalıcı izin varsa desen listeden çıkar.
+   - Uzak depoya gönderme her seferinde sorulsun mu? Kalıcı izin varsa madde listeden çıkar; çıkarmayı kullanıcı yapar (6. madde).
    - Kayıt belgelerini kim yazıyor? Kod oturumu yazıyorsa bu `CLAUDE.md`'de açıkça durmalı.
    - Compact notu nerede duracak: kitin KORU dosyasında mı, projenin kendi yerinde mi? İkisi birden tutulmaz.
+   - Projede sabit bir efor ya da inceleme kuralı varsa: o mu kalsın, kitin düzeni mi (eforu her işte orkestratör seçer, iş kapanışında bağımsız yardımcı bakar)?
 4. **Prova:** kurucuyu `--prova` ile çalıştır, çıktısını kullanıcıya göster. Kurulum commit'i `.claude/settings.json` ve `.gitignore` değişikliğini de içerir; projede uzak depoya gönderme kendiliğinden yapılıyorsa bu commit de gider, önceden söyle.
 
 **Kurucuyu çalıştırdıktan hemen sonra, başka işe geçmeden**
 5. **Belge eşleme:** durum, kararlar ve dersler bu projede hangi dosyada duruyor, bul; farklı adlıysa `ayar.json` → `belge.yollar` içine yaz (örnek: `"docs/KARARLAR.md": "YOL-HARITASI.md"`). Karar defteri günlük kararların yazıldığı belgedir, kilitli ilkeler listesi değil. Karşılığı gerçekten yoksa açmayı kullanıcıya sor.
-6. **Onay listesi:** `ayar.json` → `onay.desenler` listesini 3. maddedeki cevaplara uydur. Kurucunun "yakalamadığı betik" uyarısına bak; projede serbest olan bir komut yakalanıyorsa (ör. önizleme yayını) deseni daralt.
-7. **Roller:** `node .claude/teke/araclar/rol.js` ile oturumları listele; kendi rolünü ve var olan kod, tasarım oturumlarının rolünü yaz, kimliklerini `oturumlar.json` dosyasına ekle. Yeni oturum açma. Rolü yazılmamış oturum "orkestratör" varsayılır: ona iş göndermeden önce yaz. Ayrı çalışma ağacında (worktree) çalışan bir oturum kit dosyalarını ve betikleri ancak kendi dalı güncellenince görür ve belgelerin kendi kopyasını okur; bunu kullanıcıya söyle, kendin birleştirme.
-8. **Çelişen ve artık gereksiz maddeler:** projenin kurallarında kitin artık kendiliğinden yaptığı işleri anlatan cümleleri (örnek: "compact sonrası kullanıcı devam metnini yapıştırır", "her mesajdan önce bağlamı ölç") ve kit kuralıyla çelişenleri bul (inceleme düzeni, efor, karar sorma biçimi, kayıt yeri). Kısa bir tabloyla kullanıcıya göster: hangi cümle kalıyor, hangisi değişmeli. Onayıyla değiştir. Kalacak proje kuralı yalnız başka bir belgede ya da hafızada duruyorsa `CLAUDE.md`'ye de yazılır; yazmayan kural kit kuralının altında kalır.
+6. **Onay listesi:** `ayar.json` → `onay.desenler` listesini 3. maddedeki cevaplara uydur. Kurucunun "yakalamadığı betik" uyarısına bak; projede serbest olan bir komut yakalanıyorsa (ör. önizleme yayını) deseni daralt. Listeden madde çıkarılacaksa kendin çıkarma: kullanıcıya `node .claude/teke/araclar/onay.js --cikar <numara>` komutunu ver (numarayı araç sözsüz çalışınca gösterir), çalıştırdıktan sonra listeye bak.
+7. **Roller ve var olan oturumlar:** `node .claude/teke/araclar/rol.js` ile oturumları listele; kendi rolünü yaz, kod ve tasarım oturumlarının kimliklerini `oturumlar.json` dosyasına ekle. Yeni oturum açma. Var olan her oturuma, boştayken, ilk satırı `ROL: kod` (ya da `ROL: tasarım`) olan kısa bir tanışma mesajı gönder: kural dosyasını ve `CLAUDE.md`'nin değişen yerlerini okusun, işini bozacak bir şey görürse yazsın. Cevabına ve rol kaydına kendi gözünle bak; rolü yazılmamış oturum "orkestratör" varsayılır. Kit kurulmadan önce açılmış oturum kural dosyasını ve açılış özetini kendiliğinden ancak yeniden açılınca alır: kullanıcıya, uygun bir anda uygulamayı kapatıp açmasını söyle.
+   - **Ayrı çalışma ağacındaki (worktree) oturum** kit dosyalarını ancak kendi klasörü güncellenince görür ve belgelerin kendi kopyasını okur. Kullanıcı o oturumu korumak istiyorsa üç kural `CLAUDE.md`'ye yazılır: her işin başında klasörünü ana dala ileri sarar; iş tarifi ona ana klasördeki tam yoluyla verilir ve raporunu oraya yazar; compact notu kendi klasöründe durur. İlk ileri sarmayı o oturuma iş olarak ver, kendin birleştirme; engel olan izlenmeyen dosya silinmez, kenara taşınır.
+8. **Uyum tablosunu uygula:** projenin kurallarında kitin artık kendiliğinden yaptığı işleri anlatan cümleleri (örnek: "compact sonrası kullanıcı devam metnini yapıştırır", "her mesajdan önce bağlamı ölç") ve tabloda "kitinki kalır" denen yerleri değiştir. Hangi cümlenin değiştiğini kullanıcıya kısa bir tabloyla göster, onayıyla yaz. `CLAUDE.md`'de iki şey tek yerde toplanır: kitten bilerek ayrılan kurallar ve kitin adımlarına bağlanan proje adımları (iş verirken, iş kapanışında, yayından sonra ne eklenir). Kalacak proje kuralı yalnız başka bir belgede ya da hafızada duruyorsa `CLAUDE.md`'ye de yazılır; yazmayan kural kit kuralının altında kalır.
 9. **Projenin kendi yardımcıları:** kural dosyası yardımcıların (alt-ajanların) bağlamına da girer. Projede istemi ölçülmüş, sabitlenmiş yardımcılar varsa kullanıcıya söyle: yardımcı tanımına `omitClaudeMd: true` yazılırsa o yardımcıya `CLAUDE.md` ve kural dosyaları yüklenmez (Claude Code'un güncel sürümlerinde). Karar kullanıcınındır; o tanımlara sormadan dokunma.
 10. **Bakım:** `bakim.js` raporunu göster; şişen belgeler için neyin arşive gideceğini öner (`--tasi … --prova` ile önce bak), onayıyla taşı. Yalnız aranan, açılışta yüklenmeyen belgeyi (karar defteri) inceltmek şart değildir; `ayar.json` → `belge.haberKB` ile eşiği yükseltmek yeter.
 11. Hafıza notlarında eski düzeni anlatanları güncelle.
+12. **Pilot:** ilk gerçek işi kit düzeniyle baştan sona yürüt (iş tarifi, rapor, kapanış). Takılan ya da kitle çelişen yeri not et ve kullanıcıya söyle.
 
 Kullanıcı 8. maddedeki tabloyu onaylayana dek projenin eski kuralı da geçerlidir (ör. bağlamı elle ölçmek). Geri dönüş: `ayar.json` → `kapaliKancalar` listesine yazılan betik hemen susar.
 
@@ -68,8 +76,13 @@ Kullanıcı 8. maddedeki tabloyu onaylayana dek projenin eski kuralı da geçerl
 En çok sekiz satır, düz dille:
 - kit kuruldu (tek cümle);
 - nasıl çalışacağız: seninle ben konuşurum; kod ve tasarım için birer kalıcı oturum açarım; her işten önce plan gösterir, onayınla başlarım;
-- sende kalanlar: ben söyleyince `/compact` yazmak, ilk oturumu açarken uygulamanın isteyebileceği güven onayı, uzak depoya gönderme ve yayın için onay kartı (istemezsen söyle, kaldırırım);
+- sende kalanlar: ben söyleyince `/compact` yazmak, ilk oturumu açarken uygulamanın isteyebileceği güven onayı, uzak depoya gönderme ve yayın için onay kartı (istemezsen söyle; kaldıran komutu veririm, sen çalıştırırsın);
 - sonra: "Ne yapmak istiyorsun?" Kullanıcı işini zaten anlattıysa sorma, plana geç.
+
+Süren projede (5. bölüm) bunlara ek olarak, sorulmadan:
+- kısa bir önce ve sonra tablosu: hangi alışkanlık değişti (iş verme, rapor, compact, onay, kayıt);
+- neye dokunuldu: kit yalnız `.claude/` altına ve `.gitignore` dosyasına yazdı; proje belgelerinde senin değiştirdiğin yerler, dosya dosya ve satır sayısıyla;
+- hiçbir belgenin silinmediği ve çelişkide projenin kendi kurallarının geçerli olduğu, açıkça.
 
 ## Kit kaynağı
 Bu klasöre yazma. Tek istisna: her projede geçerli bir ders çıktığında `GELEN-DERSLER.md` dosyasının sonuna satır eklemek (dosya yoksa aç; depoya girmez, bu bilgisayarda kalır). Biçim: `- GG.AA.YYYY · <proje> · <ders, tek cümle> · öneri: <kural mı, betik mi, şablon mu>`.

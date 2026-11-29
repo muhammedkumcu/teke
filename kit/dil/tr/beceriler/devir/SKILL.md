@@ -6,6 +6,8 @@ argument-hint: <iş adı>
 
 İş: $ARGUMENTS
 
+Projenin `CLAUDE.md`'si iş verirken ek şart koşuyorsa (kalite kapısı, zorunlu okuma, görsel doğrulama gibi) onları da iş tarifine yaz.
+
 Belge yolları projede farklıysa oturum açılışındaki "[teke]" özetindeki yollar geçerlidir. Oturum araçları yüklü değilse önce araç aramasıyla yükle: `mcp__ccd_session__start_session`, `SendMessage`, `mcp__ccd_session_mgmt__get_usage`, `mcp__ccd_session_mgmt__get_session`, `mcp__ccd_session_mgmt__set_session_effort`, `mcp__ccd_session_mgmt__list_sessions`, `mcp__ccd_host__request_keep_awake`.
 
 1. **Karar ve söz kontrolü.** Bu işin dayandığı kararları karar defterinde bul. Kararı verilmemiş bir konu ya da neyi kastettiği belli olmayan bir kullanıcı sözü varsa DUR, önce kullanıcıya sor.

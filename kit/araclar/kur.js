@@ -246,7 +246,7 @@ yaz(ayarYol, JSON.stringify(ayar, null, 2) + "\n", "ic");
 // ---------- 2) kit dosyaları ----------
 const K = P.klasorler;
 for (const f of fs.readdirSync(path.join(KIT, "kancalar"))) yaz(path.join(ork, "kancalar", f), ic("kancalar", f), "ic");
-for (const f of ["bakim.js", "ders-tara.js", "nobet.js", "rol.js", "saglik.js"]) yaz(path.join(ork, "araclar", f), ic("araclar", f), "ic");
+for (const f of ["bakim.js", "ders-tara.js", "nobet.js", "onay.js", "rol.js", "saglik.js"]) yaz(path.join(ork, "araclar", f), ic("araclar", f), "ic");
 yaz(path.join(ork, "SURUM"), SURUM + "\n", "ic");
 // Dil paketi: betiklerin bu projede kullanacağı adlar ve metinler.
 yaz(path.join(ork, "dil.json"), dilIc("dil.json"), "ic");

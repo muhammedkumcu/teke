@@ -50,6 +50,7 @@
    - first line: the skills loaded;
    - what was done (short); if a target was given, reached / asked for;
    - evidence: a summary of command output, the number of tests, the commit, the image or page path;
+   - for the records: any number or version that must change in the status document; if this task taught you something that should never, or always, be done, a lesson candidate in one sentence;
    - what you are unsure about; the steps that need approval and are not yours to run (with the full command). A command stays only here, in the report.
 6. Read back that the report was really written to the file (the write may have failed). Then send the orchestrator a short message (`SendMessage` tool, `to`: the "Session the report goes to" id above): first line `REPORT: <task name> done | partly | stuck`, then at most three lines. If your context has passed the compact threshold, write `COMPACT NEEDED`. Then stop.
 7. Leave no runnable command or code block in your last chat message: the app adds a "Run" button to it, and the user runs it thinking it is their job. Write the remaining step in the report as "next task"; the orchestrator says who will do it.

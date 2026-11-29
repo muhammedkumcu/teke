@@ -12,7 +12,7 @@ Kararlarını, cevap bekleyen soruları ve hatalardan çıkan dersleri yazar; hi
 
 <br>
 
-![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-2.3.1-D97706?style=for-the-badge)
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-2.3.2-D97706?style=for-the-badge)
 ![Lisans](https://img.shields.io/badge/lisans-MIT-2563EB?style=for-the-badge)
 
 **Türkçe** · [English](README.en.md)
@@ -146,7 +146,7 @@ Yeni başlayan projede de, aylardır süren projede de kullanılır. Kurarken ya
 |:--|:--|
 | **Yeni başlıyorsun** | Kayıt belgelerini açar. Doğrudan işe geçersin. |
 | **Kodun var, yazılı bir düzenin yok** | Kayıt belgelerini açar. Orkestratör ilk işte kodu okur, projenin tanımını ve komutlarını kendisi yazar. |
-| **Kendi kuralların ve belgelerin var** | Belgelerin taşınmaz, adları değişmez. Senin kuralların Teke'nin kurallarından önce gelir. İkisi çelişirse orkestratör sana gösterir, kararı sen verirsin. |
+| **Kendi kuralların ve belgelerin var** | Belgelerin taşınmaz, adları değişmez. Kendi kurduğun düzenekler (iş panosu, kalite kapıları gibi) yerinde kalır; Teke onların yerine geçmez, yanına eklenir. Senin kuralların Teke'nin kurallarından önce gelir. Aynı işi ikisi de yapıyorsa orkestratör hangisinin kalacağını sana gösterir, kararı sen verirsin. |
 | **Açık oturumları olan, süren bir proje** | Orkestratör kurmadan önce bugünkü düzenini sorar: yayını hangi oturum yapıyor, kayıtları kim yazıyor. Açık oturumların kapanmaz; her birinin rolü kaydedilir ve kaldıkları yerden sürerler. |
 | **Teke zaten kurulu** | "Teke'yi güncelle" dersin. Ayarların ve belgelerin korunur. |
 | **Depo başkasına ait** | Kurarken söylersin. Teke'nin dosyaları depoya girmez, yalnızca senin bilgisayarında kalır. Kayıt belgelerin `.teke/` klasöründe durur. |
@@ -270,7 +270,7 @@ Betiklerden biri hata verirse işin durmaz. İstemediğin betiği ayarlardan kap
 
 <br>
 
-Ayarlar `.claude/teke/ayar.json` dosyasındadır. Değiştirmek için orkestratöre söylemen yeter; istersen elle de düzenleyebilirsin. Güncelleme ayarlarını korur.
+Ayarlar `.claude/teke/ayar.json` dosyasındadır. Değiştirmek için orkestratöre söylemen yeter; istersen elle de düzenleyebilirsin. Tek istisna onay listesinden madde çıkarmaktır: orkestratör kendi sınırını kaldıramaz, sana hazır komutu verir ve sen çalıştırırsın. Güncelleme ayarlarını korur.
 
 | Ayar | Ne işe yarar? | Başlangıç değeri |
 |:--|:--|:--|
@@ -314,7 +314,7 @@ Kurulu bir projenin dilini sonradan değiştirebilirsin; orkestratöre söylemen
 |:--|:--|
 | `KURULUM.md`, `SETUP.md` | Kuran oturumun izlediği talimat (Türkçe, İngilizce) |
 | `kit/kancalar/` | Kendiliğinden çalışan betikler (iki dilde ortak) |
-| `kit/araclar/` | Kurucu, sağlık kontrolü, bakım, ders taraması, sessizlik nöbeti, rol aracı, testler (iki dilde ortak) |
+| `kit/araclar/` | Kurucu, sağlık kontrolü, bakım, ders taraması, sessizlik nöbeti, rol aracı, onay aracı, testler (iki dilde ortak) |
 | `kit/ayarlar/` | Başlangıç ayarları |
 | `kit/dil/tr/` | Türkçe metinler: kural dosyası, üç beceri, beş yardımcı, belge şablonları |
 | `kit/dil/en/` | Aynılarının İngilizcesi ve betik metinlerinin çevirisi (`dil.json`) |

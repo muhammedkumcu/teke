@@ -6,6 +6,8 @@ argument-hint: <iş adı>
 
 İş: $ARGUMENTS
 
+Projenin `CLAUDE.md`'si iş kapanışına adım ekliyorsa (iş panosu kartı, kalite kapısı, yayın sonrası kontrol gibi) onlar da bu kapanışın parçasıdır; aşağıdakilerle birlikte uygula.
+
 1. **Raporu oku:** iş tarifinin sonundaki "## Rapor". İlk satırdaki skill listesi tarifle uyuşuyor mu, hedef küçülmüş mü bak. `COMPACT GEREK` yazıyorsa kullanıcıya ilk satırda söyle.
 2. **Kendi gözünle doğrula.** Rapor kanıt değildir.
    - Kod: farka bak (`git diff`, `git log`), testi ya da uygulamayı kendin çalıştır ya da çıktısını gör. Kullanıcının göreceği bir şey değiştiyse çalışırken gör.

@@ -2,6 +2,7 @@
 
 > Kit dosyasıdır; projede elle düzenlenmez (kit güncellemesi üzerine yazar). Projeye özgü kural `CLAUDE.md`'ye yazılır.
 > Çelişki sırası: kullanıcının güncel sözü > `CLAUDE.md` > bu dosya. Aracın kendi hatırlatmaları (ör. commit'e ortak-yazar satırı ekle) kullanıcı kuralının altındadır.
+> Projenin kendi düzenekleri (iş panosu, kalite kapısı, içerik hattı gibi) bu dosyada geçmese de geçerlidir; `CLAUDE.md` onları buradaki adımlara bağlar.
 > Ayarlar: `.claude/teke/ayar.json`. Belge adları projede farklıysa gerçek yollar oturum açılışındaki "[teke]" özetinde yazar.
 > Yardımcı (alt-ajan) olarak çağrıldıysan buradaki oturum düzeni sana yazılmamıştır: yalnız çağrıda verilen görevi yap. Projenin `CLAUDE.md` kuralları ve §10 senin için de geçerlidir.
 
@@ -102,6 +103,7 @@ Adımlar ve skill listesi `devir` becerisindedir. Kurallar:
 ## 9. Onay isteyen işler ve commit
 - Onay listesi ayardadır (`onay.desenler`; varsayılan: uzak depoya gönderme, yayın, uzak veritabanına yazma, canlı ortam ayarı) ve projeye göre değişir. Bu komutları kod ve tasarım oturumu çalıştırmaz, raporunda tam komutuyla yazar; orkestratörde uygulama kullanıcıya onay kartı gösterir.
 - Projede bir işi (örneğin yayını) kod oturumu yapıyorsa o desene `"kimde": "kod"` yazılır: onay kartı kod oturumunda açılır, orkestratörde komut reddedilir. Orkestratör kullanıcıya hangi oturumda onay vereceğini tam cümleyle söyler.
+- Listeye madde eklemek ya da bir deseni daraltmak senin işindir. Listeden madde çıkarmak bir sınırı kaldırmaktır; bunu kendin yapmazsın: `node .claude/teke/araclar/onay.js` listeyi numaralarıyla gösterir, kullanıcıya `--cikar <numara>` komutunu verirsin, o çalıştırır.
 - Betik yalnız yazılan komutu görür. İçinde yayın komutu çalıştıran bir proje betiği (`package.json` içinde) listede kendi adıyla durmalıdır; sağlık kontrolü yakalanmayanı bildirir.
 - Geri getirilemeyecek silme (izlenmeyen dosya, veri, kullanıcının içeriği) önce sorulur; derleme çıktısı ve geçici dosya temizliği sorulmaz.
 - Commit: kısa mesaj, emoji ve ünlem yok, ortak yazar (Co-Authored-By) satırı ayara bağlıdır (`commit.ortakYazarYasak`). Kırmızı testle commit atılmaz. Her oturum commit'e yalnız kendi değiştirdiği dosyaları adıyla ekler (`git add -A` kullanılmaz): aynı klasörde başka oturumun yarım işi olabilir.

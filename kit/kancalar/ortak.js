@@ -105,7 +105,7 @@ function m(anahtar, tr, d) {
 // Araçların İngilizce seçenek adları Türkçe adlarıyla aynı işi görür.
 const BAYRAK_ES = {
   "--target": "--hedef", "--to": "--hedef", "--lang": "--dil", "--untracked": "--git-disi", "--name": "--ad", "--dry-run": "--prova",
-  "--archive": "--arsivle", "--move": "--tasi", "--heading": "--baslik", "--item": "--madde",
+  "--archive": "--arsivle", "--move": "--tasi", "--remove": "--cikar", "--heading": "--baslik", "--item": "--madde",
   "--mark": "--isaretle", "--long": "--uzun", "--all": "--hepsi", "--transcript": "--kayit",
   "--brief": "--tarif", "--minutes": "--dk", "--max-minutes": "--en-fazla", "--interval-sec": "--aralik-sn",
 };

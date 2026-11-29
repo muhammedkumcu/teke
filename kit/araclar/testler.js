@@ -851,6 +851,15 @@ const devirK = path.join(P, "docs", "devir");
   r = arac(Q, "saglik.js");
   esit("K3 sağlık kontrolü, içinde yayın çalıştıran ama listenin yakalamadığı betiği bildiriyor", r.status === 0 && /uretim, web:deploy\./.test(r.stdout) && /onay\.desenler/.test(r.stdout), r.stdout);
   esit("K3 kurucu bu uyarıyı kurulum çıktısında gösteriyor", /uretim, web:deploy/.test(kur(Q).stdout));
+
+  // onay aracı: listeyi gösterir; madde çıkarma kullanıcının çalıştırdığı komuttur
+  const onceki = JSON.parse(oku(ayarYol)).onay.desenler;
+  r = arac(Q, "onay.js");
+  esit("K3 onay aracı listeyi numarasıyla ve sorulduğu oturumla gösteriyor", r.status === 0 && /1\. yayın\s+\(sorulduğu oturum: kod oturumu\)/.test(r.stdout) && /3\. benim desenim\s+\(sorulduğu oturum: orkestratör\)/.test(r.stdout) && /--cikar <numara>/.test(r.stdout), r.stdout + r.stderr);
+  esit("K3 onay aracı geçersiz numarada hiçbir şey çıkarmıyor", arac(Q, "onay.js", "--cikar", "9").status === 2 && arac(Q, "onay.js", "--cikar").status === 2 && JSON.parse(oku(ayarYol)).onay.desenler.length === onceki.length);
+  r = arac(Q, "onay.js", "--remove", "3");
+  ay = JSON.parse(oku(ayarYol));
+  esit("K3 onay aracı seçilen maddeyi çıkarıyor, ötekilere ve ayarın geri kalanına dokunmuyor", r.status === 0 && /Çıkarıldı: "benim desenim"/.test(r.stdout) && ay.onay.desenler.length === onceki.length - 1 && !ay.onay.desenler.some((d) => d.ad === "benim desenim") && ay.onay.desenler[0].kimde === "kod" && ay.commit.ortakYazarYasak === true && komut("ko1", ork, "terraform apply").karar === null, r.stdout + r.stderr);
 }
 {
   // K4: açılış özeti bayat durum belgesini söyler; uzun ve bölümlü ders dosyasından her bölüm yüklenir

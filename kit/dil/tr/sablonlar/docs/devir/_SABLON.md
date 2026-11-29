@@ -50,6 +50,7 @@
    - ilk satır: yüklenen skill'ler;
    - ne yapıldı (kısa); hedef verildiyse ulaşılan / istenen;
    - kanıt: komut çıktısı özeti, test sayısı, commit, görüntü ya da sayfa yolu;
+   - kayıt için: durum belgesinde değişmesi gereken sayı ya da sürüm; bu işte öğrendiğin, bir daha yapılmaması ya da hep yapılması gereken şey varsa ders adayı olarak tek cümleyle;
    - emin olmadıkların; onay bekleyen ve sana kalmayan adımlar (tam komutuyla). Komut yalnız burada, raporda durur.
 6. Raporun dosyaya gerçekten yazıldığını oku (yazma başarısız olmuş olabilir). Sonra orkestratöre kısa mesaj gönder (`SendMessage` aracı, `to`: yukarıdaki "Raporun gideceği oturum" kimliği): ilk satır `RAPOR: <iş adı> bitti | kısmen | takıldı`, ardından en çok üç satır. Bağlamın compact eşiğini geçtiyse `COMPACT GEREK` yaz. Sonra dur.
 7. Sohbete yazdığın son mesajda çalıştırılabilir komut ya da kod bloğu bırakma: uygulama ona "Çalıştır" düğmesi ekler, kullanıcı kendi işi sanıp çalıştırır. Kalan adımı raporda "sonraki iş" diye yaz; kimin yapacağını orkestratör söyler.

@@ -42,7 +42,7 @@ if (kitKaynagi && fs.existsSync(path.join(kitKaynagi, "SURUM"))) {
 // dosyalar
 const gerekli = [
   ...["ortak.js", "oturum-baslangici.js", "istem.js", "baglam-izle.js", "ajan-kapisi.js", "devir-kapisi.js", "komut-kapisi.js"].map((f) => ".claude/teke/kancalar/" + f),
-  ...["bakim.js", "ders-tara.js", "nobet.js", "rol.js"].map((f) => ".claude/teke/araclar/" + f),
+  ...["bakim.js", "ders-tara.js", "nobet.js", "onay.js", "rol.js"].map((f) => ".claude/teke/araclar/" + f),
   ".claude/teke/package.json", ".claude/rules/teke.md",
   ...P.beceriler.map((b) => `.claude/skills/${b}/SKILL.md`),
   path.posix.join(ayar.devirKlasoru || P.devirKlasoru, P.sablonAdi),
@@ -119,7 +119,7 @@ if (set) {
 }
 
 // araçlar yükleniyor mu
-for (const a of ["bakim.js", "ders-tara.js", "nobet.js", "rol.js"]) {
+for (const a of ["bakim.js", "ders-tara.js", "nobet.js", "onay.js", "rol.js"]) {
   const r = spawnSync(process.execPath, ["--check", path.join(ork, "araclar", a)], { encoding: "utf8" });
   kontrol(m("saglik.sozdizimi", "{ad} sözdizimi", { ad: a }), r.status === 0, (r.stderr || "").slice(0, 200));
 }
