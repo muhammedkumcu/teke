@@ -12,7 +12,7 @@ It writes down your decisions, the questions waiting on you and the lessons lear
 
 <br>
 
-![Version](https://img.shields.io/badge/version-2.3.2-D97706?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.3.3-D97706?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-2563EB?style=for-the-badge)
 
 [Türkçe](README.md) · **English**
@@ -67,7 +67,7 @@ The download happens once. After that, what you type is shorter still:
 
 | What do you want to do? | What do you type? |
 |:--|:--|
-| Update Teke | To the orchestrator: "Update Teke." |
+| Update Teke | To the orchestrator: "Update Teke." If the app does not let it run the command, it gives the command to you and you run it. |
 | Install Teke in another project | To the session you open in that project: "Read ~/teke/SETUP.md and apply it." |
 | Change a habit | To the orchestrator: "From now on, write the plans in more detail." |
 

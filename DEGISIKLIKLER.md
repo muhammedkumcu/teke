@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 2.3.3 — güncelleme komutu ve ders dosyası uyarısı
+- **Güncellemeyi gerekirse kullanıcı çalıştırır.** Güncelleme, oturumu denetleyen betikleri değiştirdiği için uygulama orkestratörün kurucu komutunu reddedebilir. Kural ve kurulum belgesi artık bunu söylüyor: orkestratör dolanmaz, neyin değiştiğini söyleyip komutu kullanıcıya verir, sonra sonucu doğrular.
+- **Ders dosyası uyarısı.** Bakım betiği ders dosyasını 40 KB'de "arşive taşı" diye bildiriyordu. Açılışta her bölümün yalnız son dersleri yüklendiği için dosyanın boyutu yük değildir: eşik 120 KB oldu ve mesaj değerli dersin silinmemesini söylüyor.
+
 ## 2.3.2 — ilk süren proje kurulumundan çıkan dersler
 Küçük bir sürüm: süren bir projeye yapılan ilk gerçek kurulumda takılan yerler ve işe yarayan yöntem kurulum belgesine işlendi.
 - **Onay aracı (`onay.js`).** Onay listesini numaralarıyla gösterir. Listeden madde çıkarmak bir sınırı kaldırmaktır; bunu oturum yapmaz, komutu kullanıcıya verir, kullanıcı çalıştırır (`--cikar <numara>`). Madde eklemek ve desen daraltmak eskisi gibi orkestratörün işidir.

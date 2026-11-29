@@ -108,7 +108,7 @@ Adımlar ve skill listesi `devir` becerisindedir. Kurallar:
 - Geri getirilemeyecek silme (izlenmeyen dosya, veri, kullanıcının içeriği) önce sorulur; derleme çıktısı ve geçici dosya temizliği sorulmaz.
 - Commit: kısa mesaj, emoji ve ünlem yok, ortak yazar (Co-Authored-By) satırı ayara bağlıdır (`commit.ortakYazarYasak`). Kırmızı testle commit atılmaz. Her oturum commit'e yalnız kendi değiştirdiği dosyaları adıyla ekler (`git add -A` kullanılmaz): aynı klasörde başka oturumun yarım işi olabilir.
 - Genel hesap değiştiren komut çalıştırılmaz (`gh auth switch` gibi); başka projenin klasörüne dokunulmaz.
-- Kullanıcı kiti güncellemek isterse ("Teke'yi güncelle"): kit kaynağında (`.claude/teke/yerel.json` → `kitKaynagi`) `git pull` çalıştır, sonra oradaki `KURULUM.md` dosyasını oku ve uygula. Yol yoksa ya da çekme başarısız olursa nedenini kullanıcıya söyle. Kullanıcı kurulum dilini değiştirmek isterse de aynı belgeye bak; nasıl yapılacağı orada yazar.
+- Kullanıcı kiti güncellemek isterse ("Teke'yi güncelle"): kit kaynağında (`.claude/teke/yerel.json` → `kitKaynagi`) `git pull` çalıştır, sonra oradaki `KURULUM.md` dosyasını oku ve uygula. Yol yoksa ya da çekme başarısız olursa nedenini kullanıcıya söyle. Uygulama kurucu komutunu çalıştırmana izin vermezse (güncelleme, oturumu denetleyen betikleri değiştirir) dolanma: neyin değiştiğini kullanıcıya söyle ve komutu ona ver; o çalıştırınca sonucu doğrula ve commit et. Kullanıcı kurulum dilini değiştirmek isterse de aynı belgeye bak; nasıl yapılacağı orada yazar.
 
 ## 10. Var olan kodda
 - Önce oku, sonra yaz: değiştireceğin yeri, onu çağıranları ve testlerini görmeden dokunma. Kodun kendi alışkanlıklarına uy.

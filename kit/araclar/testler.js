@@ -882,6 +882,14 @@ const devirK = path.join(P, "docs", "devir");
   yaz(path.join(Q, "docs", "DERSLER.md"), "# DERSLER\n\n" + bolumAdlari.map((ad, i) => `## ${ad}\n` + Array.from({ length: 12 }, (_, n) => `- **${ad[0]}${n + 1}** ${ad} dersi ${n + 1}: ` + "ayrıntı ".repeat(25)).join("\n")).join("\n\n") + "\n");
   b = betik(Q, "oturum-baslangici.js", { source: "startup", session_id: "kb2" });
   esit("K4 bölümlü ders dosyasında her bölümün son dersleri yükleniyor, bölüm adı ve ders sayısı yazıyor", bolumAdlari.every((ad) => b.ek.includes(`[${ad} · 12]`)) && /\*\*312\*\* 3\) Test dersi 12/.test(b.ek) && /\*\*412\*\*/.test(b.ek) && !/\*\*31\*\* /.test(b.ek) && /72;/.test(b.ek), b.ek.slice(b.ek.indexOf("DERSLER")));
+  // bakım: ders dosyası 40 KB'de değil 120 KB'de bildirilir ve mesaj silmeyi değil ayıklamayı söyler
+  const dersGovde = (kb) => "# DERSLER\n\n## Ortam\n" + "- ders: " + "a".repeat(100) + "\n".repeat(1) + ("- ders: " + "b".repeat(92) + "\n").repeat(kb * 10);
+  yaz(path.join(Q, "docs", "DERSLER.md"), dersGovde(60));
+  const bakimKucuk = arac(Q, "bakim.js").stdout;
+  yaz(path.join(Q, "docs", "DERSLER.md"), dersGovde(130));
+  const bakimBuyuk = arac(Q, "bakim.js").stdout;
+  esit("K4 bakım 60 KB'lik ders dosyasını bildirmiyor, 130 KB'likte ayıklamayı söylüyor", !/DERSLER\.md/.test(bakimKucuk) && /DERSLER\.md \d+ KB \(haber eşiği 120 KB\)/.test(bakimBuyuk) && /değerli dersi silme/.test(bakimBuyuk), bakimKucuk + bakimBuyuk);
+
   // çok bölümlü ders dosyası açılış özetini taşırmaz: compact notu yine yüklenir
   yaz(path.join(Q, "docs", "DERSLER.md"), "# DERSLER\n\n" + Array.from({ length: 70 }, (_, i) => `## Bölüm ${i + 1}\n- ders ${i + 1}: ` + "uzun ayrıntı ".repeat(22)).join("\n\n") + "\n");
   yaz(path.join(Q, "docs", "devir", "KORU-orkestrator.md"), "KORU NOTU: kaldığımız adım burada.\n");

@@ -94,6 +94,7 @@
     "komut.onay.sor": "\"{ad}\" needs the user's approval every time in this project.",
 
     "bakim.sisen": "{ad} is {kb} KB (notice threshold {sinir} KB): move the stale sections to the archive (bakim.js --move).",
+    "bakim.sisen.ders": "{ad} is {kb} KB (notice threshold {sinir} KB): at session start only the last lessons of each section are loaded. Work a lesson that has become a rule into the project's rules, and move one that no longer holds to the archive (bakim.js --move); do not delete a lesson that is still worth keeping.",
     "bakim.diger": "{ad} is {kb} KB: its closed and stale sections can be moved to the archive.",
     "bakim.hafiza.dizin": "The memory index (MEMORY.md) is {kb} KB and loads in every session: shorten the lines, merge stale notes.",
     "bakim.hafiza.not": "Memory note {ad} is {kb} KB: if it holds status and plans, move them to a document and shorten the note.",

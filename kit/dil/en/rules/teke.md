@@ -108,7 +108,7 @@ The steps and the skill list are in the `handoff` skill. The rules:
 - Deletion that cannot be undone (untracked files, data, the user's content) is asked about first; cleaning build output and temporary files is not.
 - Commits: a short message, no emoji or exclamation marks; the co-author (Co-Authored-By) line depends on a setting (`commit.ortakYazarYasak`, the co-author ban). Do not commit while tests are failing. Each session adds only the files it changed itself, by name (`git add -A` is not used): another session's half-finished work may be in the same folder.
 - Commands that switch the global account are not run (such as `gh auth switch`); another project's folder is not touched.
-- If the user wants to update the kit ("Update Teke"): run `git pull` in the kit source (`.claude/teke/yerel.json` → `kitKaynagi`), then read `SETUP.md` there and apply it. If the path is missing or the pull fails, tell the user why. If the user wants to change the install language, look at the same file; it says how.
+- If the user wants to update the kit ("Update Teke"): run `git pull` in the kit source (`.claude/teke/yerel.json` → `kitKaynagi`), then read `SETUP.md` there and apply it. If the path is missing or the pull fails, tell the user why. If the app does not let you run the installer command (an update changes the scripts that check the session), do not work around it: tell the user what changes and give them the command; once they have run it, verify the result and commit. If the user wants to change the install language, look at the same file; it says how.
 
 ## 10. In existing code
 - Read first, then write: do not touch a place before seeing it, its callers and its tests. Follow the code's own habits.

@@ -15,7 +15,8 @@ const { execFileSync } = require("child_process");
 // İngilizce seçenek adları da geçerlidir: --archive, --move, --heading, --item, --to, --dry-run.
 const { projeKoku, ayarOku, belgeYolu, belgeAdi, devirKlasoru, arsivKlasoru, oku, paket, m, bayraklariCevir, TARIF_DEGIL, KAPANDI_SATIRI, RAPOR_BASLIGI } = require("../kancalar/ortak");
 
-const HABER_KB = { "CLAUDE.md": 20, "DEVAM.md": 16, "docs/DERSLER.md": 40, "docs/KARARLAR.md": 80 };
+// Ders dosyasının boyutu açılışta yük değildir (her bölümün yalnız son dersleri yüklenir); eşiği bu yüzden yüksektir.
+const HABER_KB = { "CLAUDE.md": 20, "DEVAM.md": 16, "docs/DERSLER.md": 120, "docs/KARARLAR.md": 80 };
 const DIGER_KB = 48;          // adı geçmeyen kök ve docs/ belgeleri için
 const HAFIZA_DIZIN_KB = 10;   // hafıza dizini (her oturumda yüklenir)
 const HAFIZA_NOT_KB = 20;
@@ -46,7 +47,10 @@ function denetle(kok, ayar) {
     const y = belgeYolu(kok, ayar, ad);
     bilinen.add(path.resolve(y).toLowerCase());
     const b = boyut(y);
-    if (b > sinir * 1024) h.push(m("bakim.sisen", "{ad} {kb} KB (haber eşiği {sinir} KB): eskiyen bölümleri arşive taşı (bakim.js --tasi).", { ad: belgeAdi(kok, ayar, ad), kb: kb(b), sinir }));
+    if (b <= sinir * 1024) continue;
+    h.push(ad === "docs/DERSLER.md"
+      ? m("bakim.sisen.ders", "{ad} {kb} KB (haber eşiği {sinir} KB): açılışta her bölümün yalnız son dersleri yüklenir. Kurala dönüşmüş dersi proje kurallarına işle, geçerliliğini yitireni arşive taşı (bakim.js --tasi); değerli dersi silme.", { ad: belgeAdi(kok, ayar, ad), kb: kb(b), sinir })
+      : m("bakim.sisen", "{ad} {kb} KB (haber eşiği {sinir} KB): eskiyen bölümleri arşive taşı (bakim.js --tasi).", { ad: belgeAdi(kok, ayar, ad), kb: kb(b), sinir }));
   }
   for (const klasor of [kok, path.join(kok, ayar.belgeKoku || "", "docs")]) {
     let d = [];

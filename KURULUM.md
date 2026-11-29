@@ -10,6 +10,7 @@ node "<bu klasör>/kit/araclar/kur.js" --hedef .
 ```
 - Önce `node --version` ile bak: Node.js yoksa ya da 18.17'den eskiyse kullanıcıya tek cümleyle söyle ve onayıyla kur (Windows: `winget install OpenJS.NodeJS.LTS`, macOS: `brew install node`), sonra sürdür. Betikler Node.js ile çalışır.
 - Kurulu kit varsa günceller ve eski sürümün artık dosyalarını kaldırır. Proje belgelerine dokunmaz.
+- Güncellemede uygulama bu komutu çalıştırmana izin vermeyebilir (komut, oturumu denetleyen betikleri değiştirir). Reddedilirse dolanma: `DEGISIKLIKLER.md` dosyasından neyin değiştiğini kullanıcıya söyle ve komutu ona ver. O çalıştırınca çıktısına bak, sonraki adımlarla sürdür.
 - Klasör git deposu değilse ve boşsa önce `git init` yap. Bilgisayarda git kurulu değilse `git init` ve commit adımlarını atla, kullanıcıya bir kez söyle.
 - Yalnız kullanıcı "bu depo başkasının, iz bırakmayalım" dediyse `--git-disi` ekle (kit dosyaları ve kayıtlar yerelde kalır). Demediyse sorma.
 - Dil: bu komut Türkçe kurar; kurulu projede dil ayarda saklıdır ve güncellemede korunur. İngilizce kurulum `SETUP.md` belgesiyle yapılır. Kullanıcı kurulu projenin dilini değiştirmek isterse aynı komuta `--dil tr` ya da `--dil en` ekle: eski dilin kit dosyaları kalkar, proje belgeleri yeniden adlandırılmaz (eski adlarıyla ayarda eşlenir). Kural dosyası değiştiği için kullanıcıya oturumları kapatıp yeniden açmasını söyle.

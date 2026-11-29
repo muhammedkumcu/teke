@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.3 — the update command and the lessons-file notice
+- **The user runs the update if need be.** Because an update changes the scripts that check the session, the app may refuse the orchestrator's installer command. The rules and the setup document now say so: the orchestrator does not work around it, says what changes, gives the command to the user, and then verifies the result.
+- **Lessons-file notice.** The maintenance script reported the lessons file at 40 KB with "move to the archive". Since only the last lessons of each section are loaded at session start, the file's size is not a load: the threshold is now 120 KB and the message says not to delete a lesson that is still worth keeping.
+
 ## 2.3.2 — lessons from the first install into a running project
 A small release: what got stuck, and what worked, in the first real install into a running project went into the setup document.
 - **Approval tool (`onay.js`).** Shows the approval list with numbers. Taking an item off the list lifts a limit; a session does not do that itself, it gives the user the command and the user runs it (`--remove <number>`). Adding an item and narrowing a pattern remain the orchestrator's job.

@@ -12,7 +12,7 @@ Kararlarını, cevap bekleyen soruları ve hatalardan çıkan dersleri yazar; hi
 
 <br>
 
-![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-2.3.2-D97706?style=for-the-badge)
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-2.3.3-D97706?style=for-the-badge)
 ![Lisans](https://img.shields.io/badge/lisans-MIT-2563EB?style=for-the-badge)
 
 **Türkçe** · [English](README.en.md)
@@ -65,7 +65,7 @@ Yazman gereken tek şey bu. Gerisini o oturum halleder; kurulum bitince o oturum
 
 | Ne yapmak istiyorsun? | Ne yazarsın? |
 |:--|:--|
-| Teke'yi güncellemek | Orkestratöre: "Teke'yi güncelle." |
+| Teke'yi güncellemek | Orkestratöre: "Teke'yi güncelle." Uygulama komutu ona çalıştırtmazsa komutu sana verir, sen çalıştırırsın. |
 | Teke'yi başka bir projene kurmak | O projede açtığın oturuma: "~/teke/KURULUM.md dosyasını oku ve uygula." |
 | Bir alışkanlığı değiştirmek | Orkestratöre: "Bundan sonra planları daha ayrıntılı yaz." |
 
