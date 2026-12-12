@@ -219,7 +219,7 @@ const devirK = path.join(P, "docs", "devir");
   esit("B6 açılışta bütün dersler yükleniyor: madde imli de kalın başlıklı da, uzun olan kısaltılarak", /Tuş etiketleri küçük tutulur/.test(b.ek) && /görüntüyle sunulur/.test(b.ek) && /Kalın başlıklı ders/.test(b.ek) && !/SONU/.test(b.ek) && /dersleri \(3;/.test(b.ek), b.ek);
   yaz(dersYol, dersEski + "\n" + Array.from({ length: 40 }, (_, i) => "- ders " + (i + 1) + " " + "x".repeat(150)).join("\n") + "\n");
   b = betik(P, "oturum-baslangici.js", { source: "startup", session_id: "o1" });
-  esit("B6 çok ders varsa baştan ve sondan alınıyor, kalanı için dosya gösteriliyor", /ders 1 x/.test(b.ek) && /ders 40 x/.test(b.ek) && !/ders 20 x/.test(b.ek) && /22 ders daha dosyada/.test(b.ek), b.ek.slice(0, 600));
+  esit("B6 çok ders varsa hepsinin başı yükleniyor, aradan ders atlanmıyor", /ders 1 x/.test(b.ek) && /ders 20 x/.test(b.ek) && /ders 40 x/.test(b.ek) && /yalnız başı alındı/.test(b.ek) && !/x{120}/.test(b.ek), b.ek.slice(0, 600));
   yaz(dersYol, dersEski);
 }
 
@@ -911,6 +911,144 @@ const devirK = path.join(P, "docs", "devir");
   esit(`K5 alıntı ${boyutMB} MB'lik kaydın sonundaki ve başındaki mesajda bulunuyor, olmayan alıntı bulunmuyor`, boyutMB >= 9 && ara("Bir de çıkış düğmesi sağ üstte dursun lütfen").yok.length === 0 && ara("Lobi ekranında oyuncu adları büyük harfle yazılsın istiyorum").yok.length === 0 && ara("Oyuncu adları küçük harfle yazılsın istiyorum").yok.length === 1 && ara("Oyuncu adları küçük harfle yazılsın istiyorum").tam === true);
   const yarim = kayittaAra(k, [["Lobi ekranında oyuncu adları büyük harfle yazılsın istiyorum"]], -1);
   esit("K5 süre yetmezse denetim 'tamamlanmadı' der, alıntıyı yok saymaz", yarim.tam === false && yarim.yok.length === 1);
+}
+
+// ================= L) 2.4.0: UZUN KULLANIMDAN DERSLER (dersler, temizlenen oturum, soru kartı, nöbet, bakım) =================
+{
+  const Q = klasor();
+  kur(Q);
+  const dersYol = path.join(Q, "docs", "DERSLER.md");
+  const gun = (i) => `${String((i % 28) + 1).padStart(2, "0")}.${String(Math.floor(i / 28) + 1).padStart(2, "0")}.2026`;
+  // En yeni ders başta: D45 … D1 (tek bölüm, kalın başlıklı)
+  const dersler = (n) => "# DERSLER\n\n## Dersler\n\n" + Array.from({ length: n }, (_, k) => { const i = n - k; return `**D${i} · Ders ${i} başlığı burada durur (${gun(i)}).** Ne oldu: ` + "ayrıntı ".repeat(40); }).join("\n\n") + "\n";
+  yaz(dersYol, dersler(45));
+  let b = betik(Q, "oturum-baslangici.js", { source: "startup", session_id: "l1" });
+  const gorulen = (i) => new RegExp(`\\*\\*D${i} · Ders ${i} başlığı`).test(b.ek);
+  esit("L1 kırk beş derste hepsinin başı yükleniyor (ortadakiler de)", [1, 10, 23, 36, 45].every(gorulen) && /dersleri \(45;/.test(b.ek) && /yalnız başı alındı/.test(b.ek), b.ek.slice(0, 900));
+  yaz(dersYol, dersler(130));
+  b = betik(Q, "oturum-baslangici.js", { source: "startup", session_id: "l1" });
+  esit("L1 başları da sığmayan dosyada en yeni dersler alınıyor (yeni ders başta olsa da), kalanı sayıyla söyleniyor", gorulen(130) && gorulen(110) && !gorulen(1) && /eski ders daha dosyada/.test(b.ek) && b.ek.length < 14000, String(b.ek.length));
+  // En yeni ders sonda: eski davranış korunur
+  yaz(dersYol, "# DERSLER\n\n" + Array.from({ length: 130 }, (_, k) => `- ${gun(k + 1)} · ders no ${k + 1}: ` + "ayrıntı ".repeat(30)).join("\n") + "\n");
+  b = betik(Q, "oturum-baslangici.js", { source: "startup", session_id: "l1" });
+  esit("L1 yeni dersin sona eklendiği dosyada da en yeniler alınıyor", /ders no 130:/.test(b.ek) && !/ders no 1:/.test(b.ek), b.ek.slice(0, 500));
+  // Bölümlü ve bölüm içinde en yeni başta
+  yaz(dersYol, "# DERSLER\n\n" + ["Arayüz", "Test", "Veri"].map((ad, s) => `## ${ad}\n` + Array.from({ length: 60 }, (_, k) => { const i = 60 - k; return `- ${gun(i)} · ${ad} dersi ${i}: ` + "ayrıntı ".repeat(30); }).join("\n")).join("\n\n") + "\n");
+  b = betik(Q, "oturum-baslangici.js", { source: "startup", session_id: "l1" });
+  esit("L1 bölümlü dosyada her bölümün en yeni dersleri alınıyor (yön tarihten anlaşılıyor)", /Arayüz dersi 60:/.test(b.ek) && /Veri dersi 60:/.test(b.ek) && !/Test dersi 1:/.test(b.ek) && /\[Test · 60\]/.test(b.ek), b.ek.slice(0, 700));
+}
+{
+  // L2: temizlenen (clear) oturum rolünü ve notunu sıradaki devir mesajıyla alır
+  const Q = klasor();
+  kur(Q);
+  const devirK = path.join(Q, "docs", "devir");
+  yaz(path.join(devirK, "KORU-kod.md"), "Kod notu: lobi işinin üçüncü adımındayız.\n");
+  yaz(path.join(devirK, "KORU-orkestrator.md"), "Orkestratör notu: bekleyen karar var.\n");
+  yaz(path.join(devirK, "lobi.md"), "# İŞ TARİFİ — lobi\n");
+  const bosKayit = path.join(Q, "temiz-kod.jsonl");
+  fs.writeFileSync(bosKayit, "");
+  let b = betik(Q, "oturum-baslangici.js", { source: "clear", session_id: "temiz-kod", transcript_path: bosKayit });
+  esit("L2 temizlenen oturuma hiçbir rolün notu yüklenmiyor, notların adı ve rolün sıradaki mesajla geleceği söyleniyor", /Oturum temizlendi/.test(b.ek) && /KORU-kod\.md/.test(b.ek) && !/üçüncü adımındayız/.test(b.ek) && !/bekleyen karar var/.test(b.ek), b.ek);
+  const devirMesaji = "Another Claude session sent a message:\n<cross-session-message from=\"local_x\">\nDEVİR: docs/devir/lobi.md\nROL: kod\nNotundan sür.\n</cross-session-message>";
+  b = betik(Q, "istem.js", { session_id: "temiz-kod", transcript_path: bosKayit, prompt: devirMesaji });
+  esit("L2 devir mesajıyla rol öğreniliyor ve rolün notu gösteriliyor", /rolü: kod oturumu/.test(b.ek) && /Rolünün notu var: docs\/devir\/KORU-kod\.md/.test(b.ek) && !/KORU-orkestrator/.test(b.ek), b.ek);
+  b = betik(Q, "istem.js", { session_id: "temiz-kod", transcript_path: bosKayit, prompt: "Another Claude session sent a message:\n<cross-session-message from=\"local_x\">\nEK: devam\n</cross-session-message>" });
+  esit("L2 not ikinci mesajda yinelenmiyor", !/Rolünün notu var/.test(b.ek), b.ek);
+  // yeni açılan (temizlenmemiş) oturumda eski not "yarım iş" diye gösterilmez
+  b = betik(Q, "istem.js", { session_id: "yeni-kod", transcript_path: bosKayit, prompt: devirMesaji });
+  esit("L2 yeni açılan kod oturumuna eski not gösterilmiyor", /rolü: kod oturumu/.test(b.ek) && !/Rolünün notu var/.test(b.ek), b.ek);
+  fs.rmSync(path.join(devirK, "KORU-kod.md"));
+  betik(Q, "oturum-baslangici.js", { source: "clear", session_id: "temiz-kod-2", transcript_path: bosKayit });
+  b = betik(Q, "istem.js", { session_id: "temiz-kod-2", transcript_path: bosKayit, prompt: devirMesaji });
+  esit("L2 temizlenen oturumda not yoksa satır eklenmiyor", /rolü: kod oturumu/.test(b.ek) && !/Rolünün notu var/.test(b.ek), b.ek);
+  // boşta duran oturumun doluluğu rol aracının listesinde görünür (uygulama ölçemese de)
+  const dolu = kayit(Q, "dolu-kod", [kul("DEVİR: docs/devir/lobi.md\nROL: kod"), asi(440000)]);
+  betik(Q, "istem.js", { session_id: "dolu-kod", transcript_path: dolu, prompt: "DEVİR: docs/devir/lobi.md\nROL: kod" });
+  const rolListe = arac(Q, "rol.js").stdout;
+  esit("L2 rol aracının listesi oturumun doluluğunu yazıyor", /dolu-kod\s.*kod oturumu.*doluluk %44 \(440 bin\)/.test(rolListe), rolListe);
+  b = betik(Q, "oturum-baslangici.js", { source: "startup", session_id: "yeni-ork" });
+  esit("L2 yeni açılan oturumda davranış değişmedi (orkestratör notu yalnız haber verilir)", /KORU-orkestrator\.md var/.test(b.ek) && !/Oturum temizlendi/.test(b.ek), b.ek);
+}
+{
+  // L3: söz denetimi soru kartı cevabını kullanıcının sözü sayar; kaynak parantezinde açıklama kabul edilir
+  const Q = klasor();
+  kur(Q);
+  const { kayittaAra, uymayanlar } = require(path.join(KIT, "kancalar", "devir-kapisi.js"));
+  const kart = (cevaplar, notlar) => JSON.stringify({ type: "user", message: { role: "user", content: [{ type: "tool_result", tool_use_id: "t1", content: "The user answered: …" }] }, toolUseResult: { questions: [], answers: cevaplar, ...(notlar ? { annotations: notlar } : {}) } });
+  const k = kayit(Q, "l3", [
+    kul("Lobi ekranını konuşalım"),
+    kart({ "Oyuncu adı nerede dursun?": "adlar üstte dursun ama küçük olsun yani", "Hangi düğmeler olsun?": ["Hazırım düğmesi", "Odadan çık düğmesi"] }, { "Oyuncu adı nerede dursun?": { notes: "bir de renkler çok canlı olmasın lütfen", preview: "modelin yazdığı önizleme metni buradadır" } }),
+    arcSonuc(),
+  ]);
+  const ara = (...soz) => kayittaAra(k, [soz], 20000).yok.length;
+  esit("L3 soru kartına yazılan cevap, seçilen şık ve kart notu kullanıcının sözü sayılıyor", ara("adlar üstte dursun ama küçük olsun yani") === 0 && ara("Hazırım düğmesi", "Odadan çık düğmesi") === 0 && ara("bir de renkler çok canlı olmasın lütfen") === 0);
+  esit("L3 karttaki soru metni, şıkkın önizlemesi ve başka araç çıktısı kullanıcının sözü sayılmıyor", ara("Oyuncu adı nerede dursun?") === 1 && ara("modelin yazdığı önizleme metni buradadır") === 1 && ara("çıktı öyle demedim") === 1);
+  esit("L3 kaynak parantezinde dosyadan sonra açıklama (iç parantezle de) kabul ediliyor", uymayanlar([["haritada dokunuş B olsun (kaynak: docs/KARARLAR.md K32; soru kartı cevabı (şık açıklamasıyla))"]], "").length === 0 && uymayanlar([["kaynağı olmayan uzun bir alıntı satırı"]], "").length === 1 && uymayanlar([["içinde (kaynak: x) geçen ama sonu başka biten uzun alıntı (not)"]], "").length === 1);
+}
+{
+  // L4: nöbet yalnız kendi işinin rapor mesajında biter; aynı rolde iki oturum varsa --oturum ile seçilir
+  const d = klasor();
+  kur(d);
+  yaz(path.join(d, "docs", "devir", "yeni-is.md"), "# İŞ TARİFİ\n");
+  const k = kayit(d, "l4-kod", [kul("DEVİR: docs/devir/yeni-is.md\nROL: kod")]);
+  betik(d, "istem.js", { session_id: "l4a", transcript_path: k, prompt: "DEVİR: docs/devir/yeni-is.md\nROL: kod" });
+  const mesajYaz = (metin, ms) => require("child_process").spawn(process.execPath, ["-e", `setTimeout(() => require('fs').appendFileSync(process.argv[1], JSON.stringify({type:'assistant',message:{role:'assistant',content:[{type:'tool_use',name:'SendMessage',input:{to:'x',message:${JSON.stringify(metin)}}}]}}) + '\\n'), ${ms})`, k], { detached: true, stdio: "ignore" }).unref();
+  const nobet = (...ek) => spawnSync(process.execPath, [path.join(d, ".claude", "teke", "araclar", "nobet.js"), "kod", "--tarif", "docs/devir/yeni-is.md", "--dk", "5", "--aralik-sn", "0.2", "--en-fazla", "0.04", ...ek], { encoding: "utf8", env: { ...process.env, CLAUDE_PROJECT_DIR: d }, cwd: d });
+  mesajYaz("RAPOR: onceki-is bitti\nüç satır", 300);
+  mesajYaz("RAPOR: yeni-isler bitti", 500); // adı içeren ama başka bir iş: tam sözcük aranır
+  let r = nobet();
+  esit("L4 önceki işin gecikmiş rapor mesajı yeni işin nöbetini bitirmiyor", !/RAPOR GÖNDERİLDİ/.test(r.stdout) && /Nöbet süresi doldu/.test(r.stdout), r.stdout);
+  mesajYaz("RAPOR: YENI-IS kısmen\nCOMPACT GEREK", 500);
+  r = nobet();
+  esit("L4 kendi işinin rapor mesajı nöbeti bitiriyor (büyük-küçük harf ayrımı olmadan)", /RAPOR GÖNDERİLDİ/.test(r.stdout), r.stdout);
+  // oturum nöbet sürerken temizlenirse (clear) yeni bir kayıt açılır: nöbet yeni kayda geçer ve oradaki raporu görür
+  const yeniKayit = path.join(d, "l4-temiz.jsonl");
+  const yeniDurum = path.join(d, ".claude", "teke", "durum", "l4temiz.json");
+  require("child_process").spawn(process.execPath, ["-e", `setTimeout(() => { const fs = require('fs'); fs.writeFileSync(process.argv[1], JSON.stringify({type:'assistant',message:{role:'assistant',content:[{type:'tool_use',name:'SendMessage',input:{to:'x',message:'RAPOR: yeni-is bitti'}}]}}) + '\\n'); fs.writeFileSync(process.argv[2], JSON.stringify({ rol: 'kod', rolKaynak: 'satir', kayit: process.argv[1] })); }, 600)`, yeniKayit, yeniDurum], { detached: true, stdio: "ignore" }).unref();
+  r = nobet();
+  esit("L4 nöbet, temizlenen oturumun yeni kaydına geçiyor", /RAPOR GÖNDERİLDİ/.test(r.stdout), r.stdout);
+  fs.rmSync(yeniDurum, { force: true });
+  // ikinci "kod" oturumu (geçici yan oturum) daha yeni yazıyor: --oturum verilmezse o izlenir, verilirse istenen
+  const k2 = kayit(d, "l4-yan", [kul("DEVİR: docs/devir/yan.md\nROL: kod")]);
+  betik(d, "istem.js", { session_id: "yan9", transcript_path: k2, prompt: "DEVİR: docs/devir/yan.md\nROL: kod" });
+  const gelecek = new Date(Date.now() + 60000);
+  fs.utimesSync(k2, gelecek, gelecek);
+  mesajYaz("RAPOR: yeni-is bitti", 500);
+  r = nobet("--oturum", "l4a");
+  esit("L4 --oturum verilince aynı roldeki öteki oturum değil istenen oturum izleniyor", /RAPOR GÖNDERİLDİ/.test(r.stdout), r.stdout);
+}
+{
+  // L5: bakım biriken bulguları ve uzayan bekleyenler listesini bildirir
+  const Q = klasor();
+  kur(Q);
+  let h = arac(Q, "bakim.js").stdout;
+  esit("L5 liste yokken ve bekleyenler kısayken haber yok", !/bulgular birikti/.test(h) && !/bekleyenler listesinde/.test(h), h);
+  yaz(path.join(Q, "docs", "BIRIKEN-BULGULAR.md"), "# BİRİKEN BULGULAR\n\n## lobi (01.12.2026)\n" + Array.from({ length: 300 }, (_, i) => `- düşük: bulgu ${i + 1} ` + "ayrıntı ".repeat(12)).join("\n") + "\n");
+  const devam = oku(path.join(Q, "DEVAM.md")).replace(/- yok(\r?\n\r?\n## HEDEFLER)/, (_, son) => Array.from({ length: 16 }, (_x, i) => `- (durdurmuyor) madde ${i + 1} — varsayımla sürüyor · söylendi 01.12`).join("\n") + son);
+  yaz(path.join(Q, "DEVAM.md"), devam);
+  h = arac(Q, "bakim.js").stdout;
+  esit("L5 kabaran bulgu listesi 'toplu temizlik işi aç' diye bildiriliyor ('arşive taşı' denmiyor)", /BIRIKEN-BULGULAR\.md \d+ KB \(haber eşiği 24 KB\): düşük bulgular birikti/.test(h) && !/BIRIKEN-BULGULAR\.md \d+ KB: kapanmış/.test(h), h);
+  esit("L5 on beşi geçen bekleyenler listesi bildiriliyor", /bekleyenler listesinde 16 madde var/.test(h), h);
+}
+{
+  // L6: iş tarifi şablonunun sabit bölümü ve kurallar yeni satırları taşıyor (iki dilde); güncelleme şablonu yeniliyor
+  const tr = klasor(), en = klasor();
+  kur(tr); kur(en, "--dil", "en");
+  const sTr = oku(path.join(tr, "docs", "devir", "_SABLON.md")), sEn = oku(path.join(en, "docs", "handoff", "_TEMPLATE.md"));
+  esit("L6 şablonun sabit bölümü: uzun koşuda tur bitirmeme, dar sınama, bakılmış görüntü (iki dilde)", /turunu bitirme/.test(sTr) && /yalnız kırılan parçayı koş/.test(sTr) && /kendin açıp bak/.test(sTr) && /Do not end your turn while waiting/.test(sEn) && /run only the part that broke/.test(sEn) && /Open and look at every image/.test(sEn));
+  esit("L6 şablonda kabul listesi ve yan yana çalışma bölümleri var; söz denetimi bölümleri karıştırmıyor", /## Kabul listesi ve korunacaklar/.test(sTr) && /## Yan yana çalışma/.test(sTr) && /## Acceptance list and keep as is/.test(sEn) && /## Working side by side/.test(sEn) && require(path.join(KIT, "kancalar", "devir-kapisi.js")).sozler(sTr).flat().length === 1);
+  const kTr = oku(path.join(tr, ".claude", "rules", "teke.md")), kEn = oku(path.join(en, ".claude", "rules", "teke.md"));
+  esit("L6 kural: compact ve clear kullanıcıda, istemeden önce ölçüm; inceleme işe göre; bulgu listesi (iki dilde)", !/clear_session/.test(kTr) && /Compact ve clear kullanıcının işidir/.test(kTr) && /İstemeden önce ölç/.test(kTr) && /incelemenin büyüklüğü işe göredir/.test(kTr) && /BIRIKEN-BULGULAR\.md/.test(kTr) && !/clear_session/.test(kEn) && /Compact and clear are the user's to do/.test(kEn) && /Measure before asking/.test(kEn) && /docs\/FINDINGS\.md/.test(kEn));
+  esit("L6 yasa şablonunda iş yapan oturumlar başlığı var (iki dilde)", /## İş yapan oturumlar için/.test(oku(path.join(tr, "CLAUDE.md"))) && /## For the working sessions/.test(oku(path.join(en, "CLAUDE.md"))));
+  // eski şablonla duran projede güncelleme şablonu yeniler, projenin yasa dosyasına dokunmaz
+  yaz(path.join(tr, "docs", "devir", "_SABLON.md"), "# eski şablon\n");
+  yaz(path.join(tr, "CLAUDE.md"), "# benim yasam\n");
+  const r = kur(tr);
+  esit("L6 güncelleme iş tarifi şablonunu yeniliyor, proje yasasına dokunmuyor", r.status === 0 && /turunu bitirme/.test(oku(path.join(tr, "docs", "devir", "_SABLON.md"))) && oku(path.join(tr, "CLAUDE.md")) === "# benim yasam\n", r.stdout);
+  // İngilizce kurulumda bulgu listesi İngilizce adıyla tanınır
+  yaz(path.join(en, "docs", "FINDINGS.md"), "# FINDINGS\n\n" + Array.from({ length: 300 }, (_, i) => `- low: finding ${i + 1} ` + "detail ".repeat(14)).join("\n") + "\n");
+  const hEn = arac(en, "bakim.js").stdout;
+  esit("L6 İngilizce kurulumda bulgu listesi kendi adıyla bildiriliyor", /docs\/FINDINGS\.md is \d+ KB \(notice threshold 24 KB\): low findings have piled up/.test(hEn), hEn);
 }
 
 for (const d of gecici) { try { fs.rmSync(d, { recursive: true, force: true }); } catch {} }

@@ -3,7 +3,7 @@
 // Betikler rolü oturumun ilk mesajından öğrenir. Kit kurulmadan önce açılmış oturumda ilk mesaj görülemeyebilir
 // ya da rol satırı taşımaz; o oturumun rolü bu araçla bir kez yazılır.
 //
-//   node .claude/teke/araclar/rol.js                       bu projenin oturumlarını ve rollerini listeler
+//   node .claude/teke/araclar/rol.js                       bu projenin oturumlarını, rollerini ve doluluklarını listeler
 //   node .claude/teke/araclar/rol.js <oturum> <rol>        rolü kaydeder (rol: orkestrator | kod | tasarim)
 //
 // <oturum>: oturumun kimliği ya da kimliğin ilk harfleri (listede ve "[teke]" açılış satırında yazar).
@@ -11,7 +11,7 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { projeKoku, jsonDene, durumOku, durumYaz, durumYolu, rolAyrinti, rolKaynagi, ROL_DEGERI, katla, paket, m, bayraklariCevir } = require("../kancalar/ortak");
+const { projeKoku, ayarOku, jsonDene, durumOku, durumYaz, durumYolu, rolAyrinti, rolKaynagi, baglamOlc, ROL_DEGERI, katla, paket, m, bayraklariCevir } = require("../kancalar/ortak");
 
 bayraklariCevir();
 const kok = projeKoku({});
@@ -58,10 +58,14 @@ if (!hedef) {
   const hepsi = oturumlar();
   if (!hepsi.length) bitir(m("rol.yok", "Bu proje için oturum kaydı bulunamadı."));
   console.log(m("rol.baslik", "Bu projenin oturumları (en son yazan başta):"));
+  const ayar = ayarOku(kok);
   for (const o of hepsi.slice(0, 12)) {
     const a = rolAyrinti({ session_id: o.kimlik, transcript_path: o.kayit }, kok);
     const ilk = a.ilk && a.ilk.metin ? a.ilk.metin.replace(/\s+/g, " ").slice(0, 70) : "";
-    console.log(`  ${o.kimlik.slice(0, 8)}  ${zamanYaz(o.zaman)}  ${P.rolAdlari[a.rol] || a.rol} (${KAYNAK_ADI[a.kaynak] || a.kaynak})${ilk ? `  "${ilk}…"` : ""}`);
+    // Doluluk oturumun kaydından okunur: boşta duran oturumu uygulama ölçemese de buradan görülür.
+    const b = o.kayit ? baglamOlc(o.kayit, ayar) : null;
+    const doluluk = b ? m("rol.doluluk", "  doluluk %{yuzde} ({bin} bin)", { yuzde: b.yuzde, bin: Math.round(b.belirtec / 1000) }) : "";
+    console.log(`  ${o.kimlik.slice(0, 8)}  ${zamanYaz(o.zaman)}  ${P.rolAdlari[a.rol] || a.rol} (${KAYNAK_ADI[a.kaynak] || a.kaynak})${doluluk}${ilk ? `  "${ilk}…"` : ""}`);
   }
   if (hepsi.length > 12) console.log(m("rol.fazla", "  …({n} eski oturum daha)", { n: hepsi.length - 12 }));
   bitir("\n" + m("rol.kullanim", "Rol yazmak için: node .claude/teke/araclar/rol.js <oturum kimliğinin ilk harfleri> orkestrator|kod|tasarim"));

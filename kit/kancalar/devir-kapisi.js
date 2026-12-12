@@ -26,7 +26,9 @@ function sozler(tarif) {
   return obekler;
 }
 const yerTutucu = (a) => /^<.*>$/.test(a);
-const kaynakli = (a) => /\((kaynak|source)\s*:[^)]+\)\s*$/i.test(a);
+// "(kaynak: <dosya>)" ile biten alıntı konuşmada aranmaz. Parantezin içinde dosyadan sonra açıklama da durabilir
+// ("(kaynak: docs/KARARLAR.md K32; soru kartı cevabı (şık açıklamasıyla))"): satırın sonundaki parantez esas alınır.
+const kaynakli = (a) => /\((kaynak|source)\s*:(?:[^()]|\([^()]*\))+\)\s*$/i.test(a);
 // Söz bölümü bilerek boş bırakıldı mı ("Kullanıcı bu işi sözle tarif etmedi" / "The user did not describe this task in words")?
 const SOZ_YOK = /kullan[ıi]c[ıi]\s+(bu\s+i[sş]i\s+)?s[öo]zle\s+tarif\s+etmedi|user\s+did\s+not\s+describe\s+this\s+(task|work)\s+in\s+words/i;
 
@@ -58,9 +60,22 @@ function kayittaAra(kayitYolu, obekler, sinirMs) {
   let artik = Buffer.alloc(0); // parçanın başında yarım kalan satır (baytlar olarak: çok baytlı harf bölünmesin)
   let yok = uymayanlar(obekler, "");
   const isle = (x) => {
-    if (!kullaniciSatiriMi(x)) return;
+    // Soru kartına verilen cevap da kullanıcının sözüdür (seçtiği şık ya da kendi yazdığı); kayıtta araç sonucu olarak durur.
+    const kart = x.includes('"toolUseResult"') && x.includes('"answers"');
+    if (!kart && !kullaniciSatiriMi(x)) return;
     let o;
     try { o = JSON.parse(x); } catch { return; }
+    if (kart) {
+      const r = o && o.type === "user" && !o.isSidechain && o.toolUseResult;
+      if (!r || !r.answers || typeof r.answers !== "object") return;
+      // Cevaplar (seçilen şık ya da kullanıcının yazdığı) ve kullanıcının karta düştüğü not alınır; şıkkın önizleme
+      // metni gibi modelin yazdığı alanlar alınmaz.
+      const metinler = [];
+      for (const c of Object.values(r.answers)) metinler.push(...(Array.isArray(c) ? c : [c]));
+      for (const c of Object.values(r.annotations && typeof r.annotations === "object" ? r.annotations : {})) if (c && typeof c === "object") metinler.push(c.notes);
+      for (const t of metinler) if (typeof t === "string" && t.trim()) parcalar.push(yalin(t));
+      return;
+    }
     const s = kullaniciSozu(o);
     if (s) parcalar.push(yalin(s));
   };

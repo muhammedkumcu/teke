@@ -50,6 +50,9 @@ guvenli(async () => {
     if (!d.rol && !belirsiz) { d.rol = rol; d.rolKaynak = ra.kaynak; }
     if (g.transcript_path) d.kayit = g.transcript_path;
     if (kaynak === "compact" || kaynak === "clear") d.sonBant = 0;
+    // Temizlenen oturum rolünü sıradaki mesajla öğrenir; rolünün notu o zaman gösterilir (mesaj betiği). Yeni açılan
+    // oturumda bu yapılmaz: orada duran not eski bir işten kalmış olabilir.
+    if (kaynak === "clear" && belirsiz) d.temizlendi = true;
     if (belirsiz && !yeni) d.rolSoruldu = true; // aşağıda söyleniyor: mesaj betiği yinelemesin
     durumYaz(kok, g.session_id, d);
   }
@@ -115,59 +118,87 @@ guvenli(async () => {
     p.push(m("ac.devam.yok", "Durum dosyası ({ad}) henüz yok.", { ad: devamAdi }));
   }
 
-  // dersler: yazılan ders okunmazsa işe yaramaz. Her açılışta bütün derslerin başı yüklenir (her biri en çok 220 karakter).
-  // Sıra projeden projeye değiştiği için (en yeni başta ya da sonda) çok uzarsa baştan ve sondan alınır.
+  // dersler: yazılan ders okunmazsa işe yaramaz. Her açılışta BÜTÜN derslerin başı yüklenir; dosya uzadıkça her dersten
+  // alınan parça kısalır (220 → 140 → 100 → 70 karakter). Aradan ders seçmek, seçilmeyen dersin tekrar etmesi demektir.
   // Ders satırı: madde imiyle ya da kalın başlıkla başlayan satır.
   const dersAdi = belgeAdi(kok, ayar, "docs/DERSLER.md");
-  // Dosya konuya göre bölümlüyse (## başlıklar) kısaltma bölüm bölüm yapılır: baştan ve sondan almak, ortadaki
-  // bölümlerin (arayüz, test, veri…) hiç yüklenmemesi demektir.
   const dersBolumleri = [];
   let dersBolumu = { baslik: "", dersler: [] };
   for (const ham of (oku(belgeYolu(kok, ayar, "docs/DERSLER.md")) || "").split(/\r?\n/)) {
     const s = ham.trim();
     const b = s.match(/^#{2,3}\s+(.+)$/);
     if (b) { if (dersBolumu.dersler.length) dersBolumleri.push(dersBolumu); dersBolumu = { baslik: b[1].trim(), dersler: [] }; continue; }
-    if (/^([-*]\s+\S|\*\*\S)/.test(s)) dersBolumu.dersler.push(s.length > 220 ? s.slice(0, 220) + "…" : s);
+    if (/^([-*]\s+\S|\*\*\S)/.test(s)) dersBolumu.dersler.push(s);
   }
   if (dersBolumu.dersler.length) dersBolumleri.push(dersBolumu);
-  const kisa = dersBolumleri.flatMap((b) => b.dersler);
-  if (kisa.length) {
-    let sec = kisa;
-    if (kisa.join("\n").length > 4000) {
-      if (dersBolumleri.length >= 2) {
-        // Her bölümün son dersleri (bölüm içinde yeni ders sona eklenir) ve bölümün toplam ders sayısı.
-        const al = (k) => dersBolumleri.flatMap((b) => [`[${b.baslik || "…"} · ${b.dersler.length}]`, ...b.dersler.slice(-k)]);
-        let k = Math.max(1, Math.floor(18 / dersBolumleri.length));
+  const dersSayisi = dersBolumleri.reduce((n, b) => n + b.dersler.length, 0);
+  if (dersSayisi) {
+    const DERS_SINIRI = 5000;
+    const kes = (s, n) => (s.length > n ? s.slice(0, n) + "…" : s);
+    const bolumlu = dersBolumleri.length >= 2;
+    const etiket = (b) => `[${b.baslik || "…"} · ${b.dersler.length}]`;
+    const hepsi = (n) => dersBolumleri.flatMap((b) => [...(bolumlu ? [etiket(b)] : []), ...b.dersler.map((s) => kes(s, n))]);
+    let sec = null;
+    for (const n of [220, 140, 100, 70]) {
+      const aday = hepsi(n);
+      if (aday.join("\n").length > DERS_SINIRI) continue;
+      sec = n === 220 ? aday : [m("ac.ders.kisa", "(dosya uzun: bütün derslerin yalnız başı alındı, her biri en çok {n} karakter)", { n }), ...aday];
+      break;
+    }
+    if (!sec) {
+      // Başları bile sığmıyor: her bölümün EN YENİ dersleri alınır. Yeni ders bölümün sonuna da başına da ekleniyor
+      // olabilir; yön derslerdeki tarihlerden anlaşılır (tarih yoksa yeni dersin sona eklendiği varsayılır).
+      const tarih = (s) => {
+        const a = s.match(/\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b/);
+        if (a) return Number(a[3]) * 10000 + Number(a[2]) * 100 + Number(a[1]);
+        const b = s.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
+        return b ? Number(b[1]) * 10000 + Number(b[2]) * 100 + Number(b[3]) : 0;
+      };
+      const yeniBasta = (d) => {
+        const t = d.map(tarih).filter(Boolean);
+        return t.length >= 2 && t[0] > t[t.length - 1];
+      };
+      const yeniler = (b, k) => (yeniBasta(b.dersler) ? b.dersler.slice(0, k) : b.dersler.slice(-k)).map((s) => kes(s, 100));
+      if (bolumlu) {
+        const al = (k) => dersBolumleri.flatMap((b) => [etiket(b), ...yeniler(b, k)]);
+        let k = Math.max(1, Math.floor(36 / dersBolumleri.length));
         sec = al(k);
-        while (k > 1 && sec.join("\n").length > 5000) sec = al(--k);
+        while (k > 1 && sec.join("\n").length > DERS_SINIRI) sec = al(--k);
         // Bölüm çok fazlaysa birer ders bile sığmaz: sığan bölümler alınır, kalanı sayıyla söylenir.
-        if (sec.join("\n").length > 5000) {
+        if (sec.join("\n").length > DERS_SINIRI) {
           const sigan = [];
           let uzunluk = 0, alinan = 0;
           for (const b of dersBolumleri) {
-            const parca = [`[${b.baslik || "…"} · ${b.dersler.length}]`, ...b.dersler.slice(-1)];
+            const parca = [etiket(b), ...yeniler(b, 1)];
             uzunluk += parca.join("\n").length + 1;
-            if (uzunluk > 5000) break;
+            if (uzunluk > DERS_SINIRI) break;
             sigan.push(...parca);
             alinan++;
           }
           sec = [...sigan, m("ac.ders.bolum.fazla", "…({n} bölüm daha dosyada)", { n: dersBolumleri.length - alinan })];
         }
-        sec.unshift(m("ac.ders.bolumlu", "(dosya uzun: her bölümden son {k} ders alındı; köşeli ayraçta bölümün adı ve toplam ders sayısı yazar)", { k }));
+        sec.unshift(m("ac.ders.bolumlu", "(dosya uzun: her bölümden en yeni {k} ders alındı; köşeli ayraçta bölümün adı ve toplam ders sayısı yazar)", { k }));
       } else {
-        sec = [...kisa.slice(0, 9), m("ac.ders.fazla", "…({n} ders daha dosyada)", { n: kisa.length - 18 }), ...kisa.slice(-9)];
+        const d = dersBolumleri[0].dersler;
+        let k = d.length;
+        while (k > 1 && yeniler({ dersler: d }, k).join("\n").length > DERS_SINIRI - 120) k--;
+        const kalan = m("ac.ders.eski", "…({n} eski ders daha dosyada: konuya göre bölümlere ayır ya da kurala dönüşeni arşive taşı)", { n: d.length - k });
+        sec = yeniBasta(d) ? [...yeniler({ dersler: d }, k), kalan] : [kalan, ...yeniler({ dersler: d }, k)];
       }
     }
-    p.push(m("ac.dersler", "{ad} — bu projenin dersleri ({n}; uzun olan kısaltıldı, işini ilgilendirenin tamamını dosyadan oku):", { ad: dersAdi, n: kisa.length }) + "\n" + sec.join("\n"));
+    p.push(m("ac.dersler", "{ad} — bu projenin dersleri ({n}; uzun olan kısaltıldı, işini ilgilendirenin tamamını dosyadan oku):", { ad: dersAdi, n: dersSayisi }) + "\n" + sec.join("\n"));
   }
 
   // KORU: compact, clear ya da yeniden açılış sonrası içeriği yüklenir
   const klasor = devirKlasoru(kok, ayar);
   const koru = koruDosyasi(kok, ayar, rol); // kurulum dilindeki adla, yoksa öteki dildeki adla
-  if (belirsiz && !yeni && kaynak !== "startup") {
+  if (belirsiz && kaynak !== "startup" && (!yeni || kaynak === "clear")) {
     // Rolü bilinmeyen oturuma başka rolün notu yüklenmez: var olan notlar sayılır, kendi rolününkini oturum okur.
+    // Temizlenen (clear) oturumun kaydı boştur: rolü sıradaki mesajla belli olur, notu da o zaman gösterilir (mesaj betiği).
     const notlar = ["orkestrator", "kod", "tasarim"].map((r) => koruDosyasi(kok, ayar, r)).filter(Boolean).map((k) => `${dk}/${k.ad}`);
-    if (notlar.length) p.push(m("ac.koru.rolsuz", "Compact notları: {liste}. Rolün kayıtlı olmadığı için hiçbiri yüklenmedi; kendi rolününkini şimdi oku.", { liste: notlar.join(", ") }));
+    if (notlar.length) p.push(yeni
+      ? m("ac.koru.temiz", "Oturum temizlendi; rolün sıradaki mesajla belli olur. Önceki işlerden kalan notlar: {liste}. Rolün belli olunca kendi rolünün notunu oku.", { liste: notlar.join(", ") })
+      : m("ac.koru.rolsuz", "Compact notları: {liste}. Rolün kayıtlı olmadığı için hiçbiri yüklenmedi; kendi rolününkini şimdi oku.", { liste: notlar.join(", ") }));
   } else if (koru) {
     const koruAd = koru.ad, koruYol = koru.yol;
     const dkGecen = Math.round((Date.now() - fs.statSync(koruYol).mtimeMs) / 60000);

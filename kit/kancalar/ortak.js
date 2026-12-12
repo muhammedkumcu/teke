@@ -106,7 +106,7 @@ function m(anahtar, tr, d) {
 const BAYRAK_ES = {
   "--target": "--hedef", "--to": "--hedef", "--lang": "--dil", "--untracked": "--git-disi", "--name": "--ad", "--dry-run": "--prova",
   "--archive": "--arsivle", "--move": "--tasi", "--remove": "--cikar", "--heading": "--baslik", "--item": "--madde",
-  "--mark": "--isaretle", "--long": "--uzun", "--all": "--hepsi", "--transcript": "--kayit",
+  "--mark": "--isaretle", "--long": "--uzun", "--all": "--hepsi", "--transcript": "--kayit", "--session": "--oturum",
   "--brief": "--tarif", "--minutes": "--dk", "--max-minutes": "--en-fazla", "--interval-sec": "--aralik-sn",
 };
 function bayraklariCevir() {

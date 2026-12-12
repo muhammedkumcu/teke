@@ -12,7 +12,7 @@ Kararlarını, cevap bekleyen soruları ve hatalardan çıkan dersleri yazar; hi
 
 <br>
 
-![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-2.3.3-D97706?style=for-the-badge)
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-2.4.0-D97706?style=for-the-badge)
 ![Lisans](https://img.shields.io/badge/lisans-MIT-2563EB?style=for-the-badge)
 
 **Türkçe** · [English](README.en.md)
@@ -95,6 +95,7 @@ flowchart LR
 - **Orkestratör** seninle konuşan oturumdur. Planlar, iş tarifini yazar, gelen sonucu doğrular, kayıt tutar. Kodu ve tasarımı kendisi üretmez.
 - **Kod oturumu** kodu ve testleri yazar, çalıştırır. **Tasarım oturumu** ekran, görsel ve metin tonu için seçenekler hazırlar; uygulama koduna dokunmaz.
 - Kod ve tasarım oturumları kalıcıdır. Proje boyunca aynı oturumlar kullanılır, her işte baştan anlatmak gerekmez. Dolduklarında yenisi açılmaz; compact ile yer açılır ve kaldıkları yerden sürerler.
+- Birbirinden bağımsız iki iş varken kalıcı oturumu beklemek boşa zamansa orkestratör, sana söyleyerek, geçici bir yan oturum açabilir. Hangi dosyalara yazabileceği iş tarifinde durur.
 - **Yardımcılar** kısa ömürlüdür. Orkestratör onları tarama, araştırma ve denetim için çağırır; işleri bitince kapanırlar.
 - Birbirini beklemeyen işler birlikte yürür: kod yazılırken tasarım çizilebilir.
 - İş küçükse ya da uygulamanda oturum açma araçları yoksa her şey tek oturumda yürür.
@@ -166,6 +167,7 @@ proje/
 └─ docs/
    ├─ KARARLAR.md     verdiğin kararlar ve gerekçeleri
    ├─ DERSLER.md      bu projede çıkan dersler
+   ├─ BIRIKEN-BULGULAR.md  toplu çözülecek küçük bulgular (ilk bulguda oluşur)
    ├─ devir/          iş tarifleri ve raporları
    └─ arsiv/          eskiyen kayıtlar (ilk taşımada oluşur)
 ```
@@ -182,6 +184,7 @@ proje/
 - Sohbetin ne kadar dolduğu her mesajında ve uzun işlerin ortasında ölçülür. %50'de orkestratör tek cümleyle haber verir. %65'te hazırlığını yapar ve yanıtının ilk satırında senden `/compact` yazmanı ister.
 - Kod ya da tasarım oturumu için compact gerektiğinde, o oturumun önceki işi kapanmışsa ve sıradaki iş onunla tamamen ilgisizse orkestratör `/clear` seçeneğini de söyler: o oturum sıfırdan başlar, belgeler ve dersler yerinde kalır. Hangisini yazacağına sen karar verirsin.
 - Büyük bir işe girilecekse %65 beklenmez: orkestratör compact'ı işten önce ister. İş vereceği oturumun doluluğunu da önceden ölçer; doluysa önce orada compact ister.
+- Orkestratör başka bir oturum için compact istemeden ve isteğini yinelemeden önce o oturumun doluluğunu ölçer: sen ya da uygulama yeri çoktan açmışsa senden bir şey istemez.
 - Hazırlıkta, belgelere henüz girmemiş her şey bir nota yazılır: yeni verdiğin kararlar, yarım işin tam yeri, söylediğin hedefler. Cevap bekleyen sorular senden beklenenler listesine girer.
 - Compact'tan sonra bu not ve kaldığın yer kendiliğinden yüklenir. Bir şey yapıştırman gerekmez.
 - Kod ve tasarım oturumları kendi doluluklarını kendileri izler. Dolan oturum uygun bir yerde durur; orkestratör sana hangi oturumda `/compact` yazacağını söyler.
@@ -193,6 +196,7 @@ proje/
 - Her maddenin yanında işi durdurup durdurmadığı yazar. İşi durduran soru hemen sorulur. Durdurmayan soru iş sürerken araya girmez; orkestratör makul bir varsayımla sürer, varsayımını yazar ve soruyu iş bitince ötekilerle birlikte sorar.
 - Sen "devam" yazdığında, bir iş kapandığında ve compact'tan sonra liste iki grupta gösterilir: işi durduranlar ve durdurmayanlar. Liste boşsa orkestratör senden bir şey beklemediğini söyler.
 - "Devam" demen soruları cevapladığın anlamına gelmez. Bir madde listeden üç yolla çıkar: cevaplarsın, vazgeçersin ya da madde geçersiz kalır.
+- Listede yalnızca cevabı beklenen şeyler durur. Orkestratör sana sormadan doldurduğu küçük ayrıntıları iş kapanırken bir kez, toplu söyler; itiraz etmezsen öyle kalır. Liste yine de uzarsa bakım betiği bunu orkestratöre bildirir.
 
 ### İş tarifi
 
@@ -202,9 +206,12 @@ Orkestratör bir işi başka oturuma verirken bir dosya yazar. İçinde şunlar 
 - **Orkestratörün yorumu,** ayrı bir bölümde.
 - **Ölçü alınacak örnekler:** önceden beğendiklerin ve beğenmediklerin.
 - **Kullanılacak beceriler (skill):** işe uygun olanları orkestratör seçer. Kod işinde kod incelemesi (code-review) varsayılandır: kod oturumu commit'ten önce kendi değişikliğini inceler. Gerektiğinde sadeleştirme, güvenlik incelemesi ve belge yazımı becerileri eklenir. Tasarım işi tasarım becerileri olmadan gönderilmez.
-- **İşin ne zaman bitmiş sayılacağı:** hangi kanıtla (test, komut, görüntü).
+- **İşin ne zaman bitmiş sayılacağı:** hangi kanıtla (test, komut, görüntü) ve hangi sınamanın yeteceği.
+- **Düzeltme turunda:** önceki turda söylediklerin madde madde ve beğendiğin için değişmeyecek öğeler.
 
 Tarif ne istendiğini ve sınırları söyler; nasıl yapılacağını işi yapan oturum seçer. İşi alan oturum sana soru sormaz, sorusu orkestratöre gider. Oturum 13 dakika ses vermezse orkestratör uyarılır; takılmış ya da bilgisayar uyumuş olabilir. Uzun işlerde orkestratör bilgisayarın uyumaması için de izin ister.
+
+İş sürerken orkestratör sana üç durumda yazar: senden bir şey gerekiyor, iş kapandı ya da iş durdu. İşi alan oturum uzun bir testi beklerken ara ara haber göndermez; sınamayı dar tutar, uzun süren tam kontrolü işin sonunda bir kez koşar.
 
 ### Denetim, araştırma ve yardımcılar
 
@@ -216,13 +223,13 @@ Tarif ne istendiğini ve sınırları söyler; nasıl yapılacağını işi yapa
 | **Eleştirmen** | Tasarımı, planı ya da iş tarifini senin sözüne ve beğendiğin örneklere göre puanlar. Seçenekleri kimin ürettiğini bilmeden çalışır. |
 | **Şüpheci** | Başka bir yardımcının bulgularını koda giderek doğrular ya da çürütür. |
 
-- Kod işi kapanırken hata avcısı bakar; davranış değiştiyse test körlüğü de bakar. Tasarımda eleştirmen en az iki ayrı açıdan bakar; zayıf seçenek sana gelmeden düzelttirilir.
-- Önemli bir bulgu varsa iş kapanmaz, aynı oturuma düzelttirilir.
+- İncelemenin büyüklüğü işe göredir. Küçük ve sınırı belli işte orkestratör kendisi bakar. Olağan işte tek yardımcı bakar: kodda hata avcısı (davranış değiştiyse test körlüğü de), tasarımda eleştirmen. Çok açılı inceleme yayın öncesi gibi büyük dönemeçler içindir. Zayıf seçenek sana gelmeden düzelttirilir.
+- Önemli ve orta bulgu o işte kapanır, aynı oturuma düzelttirilir. Küçük bulgular ayrı bir listede birikir ve toplu çözülür; liste kabarınca bakım betiği haber verir.
 - Araştırma için ayrı oturum açılmaz. Okuma ve kaynak toplama işini orkestratör yardımcılarla yapar; iş büyükse onları bir iş akışına (workflow) dizer, yani birkaç yardımcıyı yan yana ve sırayla çalıştırır.
 - Hangi yardımcının hangi modelle ve ne kadar düşünerek çalışacağını orkestratör seçer: taramada hafif model, yargı gerektiren işte güçlü model.
 - Birden çok yardımcı çalıştırmadan önce ne kuracağını sana söyler ve onayını alır. Ultracode açıksa sormadan kurar, ne kurduğunu söyler.
 - Yardımcıların görevi incelemektir, dosya değiştirmezler. Kod tek elden, kod oturumunda yazılır.
-- Kod ve tasarım oturumlarının modeli ayarlardan gelir (başlangıçta Opus). Ne kadar düşünerek çalışacaklarını orkestratör her işte yeniden seçer.
+- Kod ve tasarım oturumlarının modeli ayarlardan gelir (başlangıçta Opus). Ne kadar düşünerek çalışacaklarını orkestratör her işte yeniden seçer; düz bir işte oturumu hafif modele de alabilir.
 
 ### Hafıza ve dersler
 
@@ -231,15 +238,15 @@ Teke'nin hafızası projendeki belgelerdir. Sohbet kapansa da özetlense de bilg
 | Ne zaman? | Ne yazılır? |
 |:--|:--|
 | **Bir karar verdiğinde** | Karar ve gerekçesi, hemen `docs/KARARLAR.md` dosyasına |
-| **Orkestratörü düzelttiğinde** | Ders, hemen `docs/DERSLER.md` dosyasına |
+| **Orkestratörü düzelttiğinde** | Ders, hemen `docs/DERSLER.md` dosyasına; her işte geçerli bir kuralsa projene özgü kurallara da |
 | **Sana bir soru sorulduğunda ya da bir karar sonraya kaldığında** | Soru, senden beklenenler listesine |
 | **Bir iş kapanırken** | Kaldığın yer güncellenir. Mesajlarında kalıp yazılmamış düzeltmeler ders olarak eklenir. |
 | **Compact'tan önce** | Belgelere henüz girmemiş her şey bir nota |
 
 | Ne zaman? | Ne okunur? |
 |:--|:--|
-| **Oturum her açıldığında** (yeni açılış, yeniden açma, compact ya da clear sonrası) | Çalışma kuralları, projene özgü kurallar, kaldığın yer (sıradaki iş, senden beklenenler, hedefler), dersler (uzun olan kısaltılarak), süren iş tarifleri |
-| **Compact'tan ya da yeniden açmadan sonra** | Bunlara ek olarak compact'tan önce yazılan not |
+| **Oturum her açıldığında** (yeni açılış, yeniden açma, compact ya da clear sonrası) | Çalışma kuralları, projene özgü kurallar, kaldığın yer (sıradaki iş, senden beklenenler, hedefler), bütün derslerin başı (dosya uzadıkça kısalarak), süren iş tarifleri |
+| **Compact'tan, clear'dan ya da yeniden açmadan sonra** | Bunlara ek olarak öncesinde yazılan not |
 | **Yeni bir işe başlarken** | O işi ilgilendiren kararlar |
 | **İş başka oturuma verilirken** | İş tarifi. İlgili kararlar, örnekler ve dersler onun içinde gider, çünkü o oturum sohbeti görmez. |
 

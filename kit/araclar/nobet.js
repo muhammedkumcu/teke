@@ -7,11 +7,14 @@
 //        [--dk 13]         bu kadar dakika sessizlikte haber ver
 //        [--en-fazla 240]  en çok bu kadar dakika nöbet tut
 //        [--kayit <oturum kaydı .jsonl>]   rol yerine doğrudan kayıt dosyası
-// İngilizce adlar da geçerlidir: code | design, --brief, --minutes, --max-minutes, --transcript.
+//        [--oturum <oturum kimliğinin başı>]   aynı rolde iki oturum varsa (geçici yan oturum) izlenecek olan
+// İngilizce adlar da geçerlidir: code | design, --brief, --minutes, --max-minutes, --transcript, --session.
 // Üç durumda biter ve tek satır yazar: nöbet sürerken yeni rapor yazıldı (iş bitti), oturum sessiz kaldı, nöbet süresi doldu.
+// Betik bu üçü dışında bir nedenle kapanırsa (oturum yeniden açıldı, süreç dışarıdan kesildi) çıkış kodu sıfırdan farklı
+// olur: iş sürüyorsa orkestratör nöbeti yeniden başlatır.
 const fs = require("fs");
 const path = require("path");
-const { projeKoku, jsonDene, oku, paket, m, bayraklariCevir, RAPOR_BASLIGI } = require("../kancalar/ortak");
+const { projeKoku, jsonDene, oku, paket, m, bayraklariCevir, katla, RAPOR_BASLIGI } = require("../kancalar/ortak");
 
 bayraklariCevir();
 const arg = (ad) => { const i = process.argv.indexOf("--" + ad); return i >= 0 ? process.argv[i + 1] : undefined; };
@@ -30,7 +33,9 @@ function kayitBul() {
   let enYeni = null;
   let dosyalar = [];
   try { dosyalar = fs.readdirSync(klasor).filter((f) => f.endsWith(".json")); } catch {}
+  const oturum = arg("oturum"); // aynı rolde iki oturum varsa (geçici yan oturum) hangisinin izleneceği
   for (const f of dosyalar) {
+    if (oturum && !f.startsWith(oturum)) continue;
     const d = jsonDene(path.join(klasor, f), {});
     if (d.rol !== rol || !d.kayit) continue;
     let z = 0;
@@ -60,14 +65,28 @@ function raporMesaji(yol) {
     const fd = fs.openSync(yol, "r");
     fs.readSync(fd, tampon, 0, n, boyut - n);
     fs.closeSync(fd);
-    return /"message"\s*:\s*"(RAPOR|REPORT)\s*:/.test(tampon.toString("utf8"));
+    // Tarif verildiyse yalnız o işin adını taşıyan rapor mesajı sayılır: aynı oturuma art arda iki iş verildiğinde
+    // önceki işin gecikmiş rapor mesajı yeni işin nöbetini bitirmesin.
+    // Ad, harf büyüklüğü ve noktalama farkı sayılmadan ama tam sözcük olarak aranır: "F5-03" işi "F5-03d" raporuyla bitmez.
+    const sade = (s) => " " + katla(String(s).replace(/\\[nrt]/g, " ")).replace(/[^\p{L}\p{N}]+/gu, " ").trim() + " ";
+    const isAdi = tarif ? sade(path.basename(tarif, ".md")) : "";
+    for (const e of tampon.toString("utf8").matchAll(/"message"\s*:\s*"((?:RAPOR|REPORT)\s*:(?:[^"\\]|\\.){0,400})/g)) {
+      if (!isAdi.trim() || sade(e[1]).includes(isAdi)) return true;
+    }
+    return false;
   } catch { return false; }
 }
 const basladi = Date.now();
 let kayit = null;
 function bak() {
   if (tarif && raporSay() > basRapor) bitir(m("nobet.yazildi", "RAPOR YAZILDI: {yol}. Nöbet bitti.", { yol: path.relative(kok, tarif).replace(/\\/g, "/") }));
-  kayit = kayit || kayitBul();
+  // Kayıt her yoklamada yeniden aranır: oturum temizlenirse (clear) yeni bir kayıt dosyası açılır ve nöbet ona geçer.
+  const bulunan = kayitBul();
+  if (bulunan && bulunan !== kayit) {
+    const ilk = !kayit;
+    kayit = bulunan;
+    if (!ilk) { try { kayitBasi = fs.statSync(kayit).birthtimeMs >= basladi ? 0 : -1; } catch { kayitBasi = -1; } }
+  }
   if (kayit && raporMesaji(kayit)) bitir(m("nobet.gonderildi", "RAPOR GÖNDERİLDİ: {ad} raporunu mesajla yolladı. Nöbet bitti.", { ad }));
   const gecen = (Date.now() - basladi) / 60000;
   if (kayit) {

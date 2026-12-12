@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.4.0 — lessons from long use
+The kit was used in one project for weeks, across hundreds of tasks; the places where it got in the way were measured and fixed. No new skill or script; the existing ones changed.
+- **Lessons were loaded incompletely at session start.** Once the lessons file grew, the opening summary took nine lessons from the start and nine from the end, and the ones in the middle were never loaded; the mistakes that repeated came from those. Now the start of every lesson is loaded, and the piece taken from each gets shorter as the file grows. In a file too long even for that, the newest lessons are taken; whether new lessons are added at the top or the bottom is read from their dates.
+- **Where a lesson goes.** At close-out a lesson is also written where it will be applied: a rule the working session must follow in every task goes under the "For the working sessions" heading in the project's law file (added to the template).
+- **Measuring before asking for a compact.** Compact and clear stay with the user. Before asking for a compact in another session, and before repeating its request, the orchestrator measures how full that session is; if the room has already been freed, it does not ask. A compact it asked for in its own session stays on the first line of its reply until it is done. A separate task is not queued to a working session. A session the user cleared with `/clear` gets its role and its note in the next handoff message.
+- **Empty notifications.** The fixed part of the brief: the working session does not end its turn while waiting for a long run. The orchestrator writes to the user in three cases: something is needed from them, the task closed, the task stopped.
+- **Review and testing fit the work.** Three levels at close-out: the orchestrator looks itself at small work, one helper at ordinary work, a review from several angles at a major turning point. The brief gained a narrow-testing line. Low findings collect in `docs/FINDINGS.md`; when the list grows, the maintenance script says so.
+- **The "Waiting on you" list** holds only things that await an answer; a detail the orchestrator filled in without asking is said once at close-out. The maintenance script reports a list longer than fifteen items.
+- **Temporary side session.** Only when there are two independent tasks and waiting for the persistent session would be wasted time; a "Working side by side" section in the brief, and a `--session` option in the watch tool.
+- **Decision and comment rounds.** For a round with many frames, a page with a choice and a comment box and a summary; only what awaits a decision is shown. The brief of a correction round carries what was said in the previous round and the elements to keep.
+- **The quote check** also counts an answer given in a question card as the user's words; an explanation may follow the file in the source parentheses.
+- **The silence watch** ends only on a report message that names its own task; a late report from the previous task does not end the new task's watch.
+- **The role tool** also shows how full each session is in its list; an idle session is measured from there.
+- An update renews the brief template and the rules file; it does not touch the project's documents. If the project's own law file sets a different measure for any of these, that applies.
+
 ## 2.3.3 — the update command and the lessons-file notice
 - **The user runs the update if need be.** Because an update changes the scripts that check the session, the app may refuse the orchestrator's installer command. The rules and the setup document now say so: the orchestrator does not work around it, says what changes, gives the command to the user, and then verifies the result.
 - **Lessons-file notice.** The maintenance script reported the lessons file at 40 KB with "move to the archive". Since only the last lessons of each section are loaded at session start, the file's size is not a load: the threshold is now 120 KB and the message says not to delete a lesson that is still worth keeping.

@@ -12,5 +12,8 @@ Henüz yok: çalıştırma, test, derleme, yayın.
 ## Dokunulmazlar (kullanıcı kararı olmadan değişmez)
 Henüz tanımlanmadı.
 
+## İş yapan oturumlar için (kod ve tasarım oturumunun her işte uyacağı, bu projeye özgü kurallar)
+Henüz yok. Bir dersten çıkan ve her işte geçerli kural buraya yazılır (bu dosya her oturuma kendiliğinden yüklenir).
+
 ## Bu projeye özgü onaylar ve izinler
 Varsayılan onay listesi geçerli (uzak depoya gönderme, yayın, uzak veritabanına yazma, canlı ortam ayarı). Değişiklik buraya ve `.claude/teke/ayar.json` → `onay.desenler` alanına yazılır.

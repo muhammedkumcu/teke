@@ -8,7 +8,7 @@
 1. No work has started yet.
 
 ## WAITING ON YOU (questions, decisions, approvals and trials expected from the user; "none" if empty)
-> Each line: `- (blocking | not blocking) <question or request> — <what it holds up, or the assumption work continues on> · <asked DD.MM | not asked yet>`. An item is removed when it is answered, when the user drops it, or when it becomes moot.
+> Each line: `- (blocking | not blocking) <question or request> — <what it holds up, or the assumption work continues on> · <asked DD.MM | not asked yet>`. An item is removed when it is answered, when the user drops it, or when it becomes moot. Only things that await an answer are written; a detail you filled in without asking does not go here (it is said once at close-out).
 - none
 
 ## TARGETS AND NUMBERS (given by the user; verbatim)

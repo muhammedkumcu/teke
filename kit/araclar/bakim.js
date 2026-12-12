@@ -13,10 +13,13 @@ const path = require("path");
 const os = require("os");
 const { execFileSync } = require("child_process");
 // İngilizce seçenek adları da geçerlidir: --archive, --move, --heading, --item, --to, --dry-run.
-const { projeKoku, ayarOku, belgeYolu, belgeAdi, devirKlasoru, arsivKlasoru, oku, paket, m, bayraklariCevir, TARIF_DEGIL, KAPANDI_SATIRI, RAPOR_BASLIGI } = require("../kancalar/ortak");
+const { projeKoku, ayarOku, belgeYolu, belgeAdi, devirKlasoru, arsivKlasoru, oku, paket, m, bayraklariCevir, bekleyenler, TARIF_DEGIL, KAPANDI_SATIRI, RAPOR_BASLIGI } = require("../kancalar/ortak");
 
 // Ders dosyasının boyutu açılışta yük değildir (her bölümün yalnız son dersleri yüklenir); eşiği bu yüzden yüksektir.
-const HABER_KB = { "CLAUDE.md": 20, "DEVAM.md": 16, "docs/DERSLER.md": 120, "docs/KARARLAR.md": 80 };
+// Biriken bulgular listesi (toplu çözülecek düşük bulgular) kabarınca temizlik işi açılır: haberi "arşive taşı" değil "çöz"dür.
+const BULGU = "docs/BIRIKEN-BULGULAR.md";
+const HABER_KB = { "CLAUDE.md": 20, "DEVAM.md": 16, "docs/DERSLER.md": 120, "docs/KARARLAR.md": 80, [BULGU]: 24 };
+const BEKLEYEN_MADDE = 15;    // kullanıcıdan beklenenler listesi bundan uzunsa haber verilir
 const DIGER_KB = 48;          // adı geçmeyen kök ve docs/ belgeleri için
 const HAFIZA_DIZIN_KB = 10;   // hafıza dizini (her oturumda yüklenir)
 const HAFIZA_NOT_KB = 20;
@@ -49,8 +52,15 @@ function denetle(kok, ayar) {
     const b = boyut(y);
     if (b <= sinir * 1024) continue;
     h.push(ad === "docs/DERSLER.md"
-      ? m("bakim.sisen.ders", "{ad} {kb} KB (haber eşiği {sinir} KB): açılışta her bölümün yalnız son dersleri yüklenir. Kurala dönüşmüş dersi proje kurallarına işle, geçerliliğini yitireni arşive taşı (bakim.js --tasi); değerli dersi silme.", { ad: belgeAdi(kok, ayar, ad), kb: kb(b), sinir })
+      ? m("bakim.sisen.ders", "{ad} {kb} KB (haber eşiği {sinir} KB): açılışta derslerin yalnız başı yüklenir. Kurala dönüşmüş dersi proje kurallarına işle, geçerliliğini yitireni arşive taşı (bakim.js --tasi); değerli dersi silme.", { ad: belgeAdi(kok, ayar, ad), kb: kb(b), sinir })
+      : ad === BULGU
+      ? m("bakim.bulgu", "{ad} {kb} KB (haber eşiği {sinir} KB): düşük bulgular birikti. Toplu temizlik işi aç; çözüleni ve vazgeçileni listeden çıkar.", { ad: belgeAdi(kok, ayar, ad), kb: kb(b), sinir })
       : m("bakim.sisen", "{ad} {kb} KB (haber eşiği {sinir} KB): eskiyen bölümleri arşive taşı (bakim.js --tasi).", { ad: belgeAdi(kok, ayar, ad), kb: kb(b), sinir }));
+  }
+  // Bekleyenler listesi yalnız kullanıcıdan cevabı beklenen şeyleri tutar; uzadıysa içine söylenip geçilmiş şeyler karışmıştır.
+  const bekleyen = bekleyenler(kok, ayar);
+  if (bekleyen && bekleyen.length >= BEKLEYEN_MADDE) {
+    h.push(m("bakim.bekleyen", "{ad} bekleyenler listesinde {n} madde var: kullanıcıya söylenmiş ve cevap beklemeyen maddeleri (kendi doldurduğun ayrıntı, görüp itiraz etmediği varsayım) listeden çıkar, kalanı tek seferde sor.", { ad: belgeAdi(kok, ayar, "DEVAM.md"), n: bekleyen.length }));
   }
   for (const klasor of [kok, path.join(kok, ayar.belgeKoku || "", "docs")]) {
     let d = [];

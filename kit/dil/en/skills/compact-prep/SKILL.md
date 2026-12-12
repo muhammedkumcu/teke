@@ -17,4 +17,4 @@ description: The preparation before a session's context fills up. Writes the KEE
 4. Ask:
    - If you are the orchestrator, the FIRST line of your reply: "Type `/compact` in this session, then type `continue`." Do not ask the user to copy any other text.
    - If you are the code or design session: write your report and say `COMPACT NEEDED` in a `REPORT: <name> partly` message to the orchestrator; stop.
-5. After the compact: read the "[teke]" summary added to the context automatically and the KEEP content, reload the skills written in the brief; if you are the orchestrator, show the user the "Waiting on you" list in two groups (if you are the code or design session, send the orchestrator your unanswered question again); continue from the one step where you left off.
+5. After the compact or the clear: read the "[teke]" summary added to the context automatically and the KEEP content, reload the skills written in the brief; if you are the orchestrator, show the user the "Waiting on you" list in two groups (if you are the code or design session, send the orchestrator your unanswered question again); continue from the one step where you left off.

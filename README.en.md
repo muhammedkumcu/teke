@@ -12,7 +12,7 @@ It writes down your decisions, the questions waiting on you and the lessons lear
 
 <br>
 
-![Version](https://img.shields.io/badge/version-2.3.3-D97706?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.4.0-D97706?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-2563EB?style=for-the-badge)
 
 [Türkçe](README.md) · **English**
@@ -97,6 +97,7 @@ flowchart LR
 - The **orchestrator** is the session that talks to you. It plans, writes the brief, verifies the result that comes back, and keeps the records. It does not produce the code or the design itself.
 - The **code session** writes and runs the code and the tests. The **design session** prepares options for screens, images and the tone of a text; it does not touch application code.
 - The code and design sessions are persistent. The same sessions are used throughout the project, so nothing has to be explained from scratch for every task. When they fill up, no new one is opened; compact frees room and they carry on from where they were.
+- When there are two tasks that do not depend on each other and waiting for the persistent session would be wasted time, the orchestrator can, after telling you, open a temporary side session. The brief says which files it may write to.
 - The **helpers** are short-lived. The orchestrator calls them for scanning, research and review; they close when their job is done.
 - Tasks that do not wait on each other run together: design can be drawn while code is being written.
 - If the task is small, or your app has no tools for opening sessions, everything runs in one session.
@@ -168,6 +169,7 @@ project/
 └─ docs/
    ├─ DECISIONS.md     the decisions you made, and why
    ├─ LESSONS.md       the lessons learned in this project
+   ├─ FINDINGS.md      small findings to be solved in a batch (created at the first finding)
    ├─ handoff/         briefs and their reports
    └─ archive/         records that have gone stale (created on the first move)
 ```
@@ -184,6 +186,7 @@ project/
 - The chat's fullness is measured on each of your messages and in the middle of long tasks. At 50% the orchestrator tells you in one sentence. At 65% it prepares and, on the first line of its reply, asks you to type `/compact`.
 - When the code or design session needs a compact and its next task has nothing to do with the previous, closed one, the orchestrator also mentions the `/clear` option: that session starts from zero, and the documents and lessons stay in place. You decide which to type.
 - If a big task is coming, it does not wait for 65%: the orchestrator asks for the compact before the task. It also measures in advance how full the session it is about to give work to is; if that one is full, it asks for a compact there first.
+- Before asking for a compact in another session, and before repeating its request, the orchestrator measures how full that session is: if you or the app have already freed the room, it asks nothing of you.
 - In the preparation, everything not yet in the documents is written to a note: decisions you just made, the exact place of half-finished work, the targets you stated. Questions waiting for an answer go into the list of what is waiting on you.
 - After the compact, that note and where you were are loaded automatically. You do not have to paste anything.
 - The code and design sessions watch their own fullness. A session that fills up stops at a suitable point; the orchestrator tells you which session to type `/compact` in.
@@ -195,6 +198,7 @@ project/
 - Each item says whether it blocks the work. A blocking question is asked right away. A non-blocking one does not cut in while work is under way; the orchestrator continues on a reasonable assumption, writes the assumption down, and asks the question together with the others when the task is done.
 - When you type "continue", when a task closes, and after a compact, the list is shown in two groups: blocking and not blocking. If the list is empty, the orchestrator says it is not waiting on anything from you.
 - Saying "continue" does not count as answering the questions. An item leaves the list in one of three ways: you answer it, you drop it, or it becomes moot.
+- The list holds only things that await an answer. Small details the orchestrator filled in without asking are told to you once, in a batch, when the task closes; if you do not object, they stand. If the list grows long anyway, the maintenance script tells the orchestrator.
 
 ### The brief
 
@@ -204,9 +208,12 @@ When the orchestrator gives a task to another session, it writes a file. It hold
 - **The orchestrator's interpretation,** in a separate section.
 - **Benchmark examples:** what you liked before and what you did not.
 - **The skills to use:** the orchestrator chooses the ones that fit the task. Code work includes a code review (code-review) by default: the code session reviews its own change before committing. Simplification, security review and document-writing skills are added when needed. Design work is not sent without design skills.
-- **When the task counts as done:** by what evidence (a test, a command, an image).
+- **When the task counts as done:** by what evidence (a test, a command, an image) and which test run is enough.
+- **In a correction round:** what you said in the previous round, item by item, and the elements that stay because you liked them.
 
 The brief says what is wanted and where the limits are; the session doing the work chooses how. That session does not ask you questions; its question goes to the orchestrator. If the session is silent for 13 minutes, the orchestrator is alerted; it may be stuck, or the computer may have gone to sleep. For long tasks the orchestrator also asks permission to keep the computer awake.
+
+While work is running, the orchestrator writes to you in three cases: something is needed from you, the task closed, or the task stopped. The session doing the work does not send interim notices while it waits for a long test; it keeps testing narrow and runs the long full check once, at the end of the task.
 
 ### Review, research and helpers
 
@@ -218,13 +225,13 @@ The brief says what is wanted and where the limits are; the session doing the wo
 | **Critic** | Scores a design, a plan or a brief against your words and the examples you liked. It works without knowing who produced the options. |
 | **Skeptic** | Confirms or refutes another helper's findings by going to the code. |
 
-- When code work closes, the bug hunter looks at it; if behaviour changed, the test-gaps helper looks too. In design, the critic looks from at least two separate angles; a weak option is fixed before it reaches you.
-- If there is a serious finding, the task does not close; it is fixed in the same session.
+- The size of the review fits the work. For small work with clear limits the orchestrator looks itself. For ordinary work one helper looks: the bug hunter for code (the test-gaps helper too if behaviour changed), the critic for design. A review from several angles is for major turning points such as before a release. A weak option is fixed before it reaches you.
+- A serious or medium finding is closed in that task; it is fixed in the same session. Small findings collect in a separate list and are solved in a batch; when the list grows, the maintenance script says so.
 - No separate session is opened for research. The orchestrator does the reading and source gathering with helpers; if the job is big it lines them up in a workflow, that is, runs several helpers side by side and in sequence.
 - The orchestrator chooses which helper works with which model and how much thinking: a light model for scanning, a strong model for work that needs judgment.
 - Before running several helpers it tells you what it will set up and gets your approval. If ultracode is on, it sets it up without asking and tells you what it set up.
 - The helpers' job is to review; they do not change files. Code is written by one hand, in the code session.
-- The model of the code and design sessions comes from the settings (Opus to begin with). How much thinking they work with, the orchestrator chooses again for every task.
+- The model of the code and design sessions comes from the settings (Opus to begin with). How much thinking they work with, the orchestrator chooses again for every task; for plain work it can also move the session to a light model.
 
 ### Memory and lessons
 
@@ -233,15 +240,15 @@ Teke's memory is the documents in your project. Whether the chat is closed or su
 | When? | What is written? |
 |:--|:--|
 | **When you make a decision** | The decision and its reason, right away, in `docs/DECISIONS.md` |
-| **When you correct the orchestrator** | The lesson, right away, in `docs/LESSONS.md` |
+| **When you correct the orchestrator** | The lesson, right away, in `docs/LESSONS.md`; if it is a rule that holds in every task, in your project's own rules too |
 | **When you are asked a question, or a decision is left for later** | The question, in the list of what is waiting on you |
 | **When a task closes** | Where you are is updated. Corrections left in your messages and not yet written down are added as lessons. |
 | **Before a compact** | Everything not yet in the documents, in a note |
 
 | When? | What is read? |
 |:--|:--|
-| **Every time a session opens** (a new start, a reopen, after a compact or a clear) | The working rules, the rules specific to your project, where you are (the next task, what is waiting on you, the targets), the lessons (long ones shortened), the running briefs |
-| **After a compact or a reopen** | In addition, the note written before the compact |
+| **Every time a session opens** (a new start, a reopen, after a compact or a clear) | The working rules, the rules specific to your project, where you are (the next task, what is waiting on you, the targets), the start of every lesson (shorter as the file grows), the running briefs |
+| **After a compact, a clear or a reopen** | In addition, the note written beforehand |
 | **When starting a new task** | The decisions that concern that task |
 | **When a task is handed to another session** | The brief. The relevant decisions, examples and lessons travel inside it, because that session does not see the chat. |
 

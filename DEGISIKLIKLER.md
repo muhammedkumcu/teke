@@ -1,5 +1,20 @@
 # Değişiklikler
 
+## 2.4.0 — uzun kullanımdan çıkan dersler
+Kit bir projede haftalarca, yüzlerce işte kullanıldı; takılan yerler ölçüldü ve düzeltildi. Yeni beceri ya da betik yok; var olanlar değişti.
+- **Dersler açılışta eksik yükleniyordu.** Ders dosyası uzayınca açılış özeti baştan ve sondan dokuzar ders alıyor, ortadakiler hiç yüklenmiyordu; yinelenen hatalar o derslerdendi. Artık bütün derslerin başı yüklenir, dosya uzadıkça her dersten alınan parça kısalır. Başları da sığmayacak kadar uzun dosyada en yeni dersler alınır; yeni dersin başa mı sona mı eklendiği tarihlerden anlaşılır.
+- **Dersin yeri.** İş kapanışında ders, uygulanacağı yere de yazılır: iş yapan oturumun her işte uyacağı kural proje yasasındaki "İş yapan oturumlar için" başlığına girer (yasa şablonuna eklendi).
+- **Compact istemeden önce ölçüm.** Compact ve clear kullanıcıda kalır. Orkestratör başka bir oturum için compact istemeden ve isteğini yinelemeden önce o oturumun doluluğunu ölçer; yer çoktan açılmışsa istemez. Kendi oturumu için istediği compact yapılana kadar yanıtının ilk satırında durur. Çalışan oturuma ayrı bir iş kuyruklanmaz. Kullanıcının `/clear` ile temizlediği oturum rolünü ve notunu sıradaki devir mesajında alır.
+- **Boş bildirimler.** İş tarifinin sabit bölümü: işi yapan oturum uzun bir koşuyu beklerken turunu bitirmez. Orkestratör kullanıcıya üç durumda yazar: ondan bir şey gerekiyor, iş kapandı, iş durdu.
+- **İnceleme ve sınama işe göre.** Kapanışta üç kademe: küçük işte orkestratör kendisi bakar, olağan işte tek yardımcı, büyük dönemeçte çok açılı inceleme. İş tarifine dar sınama satırı girdi. Düşük bulgular `docs/BIRIKEN-BULGULAR.md` listesinde birikir; liste kabarınca bakım betiği haber verir.
+- **Bekleyenler listesi.** Yalnız cevabı beklenen şeyleri tutar; orkestratörün sormadan doldurduğu ayrıntı iş kapanışında bir kez söylenir. On beş maddeyi geçen listeyi bakım betiği bildirir.
+- **Geçici yan oturum.** Yalnız birbirinden bağımsız iki iş varken ve kalıcı oturumu beklemek boşa zamansa; iş tarifinde "Yan yana çalışma" bölümü, nöbet aracında `--oturum` seçeneği.
+- **Karar ve yorum turu.** Çok kareli turda seçim ve yorum kutusu olan, özet veren sayfa; yalnız karar bekleyenler gösterilir. Düzeltme turunun tarifi önceki turda söylenenleri ve korunacak öğeleri taşır.
+- **Söz denetimi** soru kartına verilen cevabı da kullanıcının sözü sayar; kaynak parantezinde dosyadan sonra açıklama yazılabilir.
+- **Sessizlik nöbeti** yalnız kendi işinin adını taşıyan rapor mesajında biter; önceki işin gecikmiş raporu yeni işin nöbetini bitirmez.
+- **Rol aracı** listesinde her oturumun doluluğunu da yazar; boşta duran oturum buradan ölçülür.
+- Güncelleme iş tarifi şablonunu ve kural dosyasını yeniler; proje belgelerine dokunmaz. Projenin kendi yasasında bu maddelerden farklı bir ölçü yazıyorsa o geçerlidir.
+
 ## 2.3.3 — güncelleme komutu ve ders dosyası uyarısı
 - **Güncellemeyi gerekirse kullanıcı çalıştırır.** Güncelleme, oturumu denetleyen betikleri değiştirdiği için uygulama orkestratörün kurucu komutunu reddedebilir. Kural ve kurulum belgesi artık bunu söylüyor: orkestratör dolanmaz, neyin değiştiğini söyleyip komutu kullanıcıya verir, sonra sonucu doğrular.
 - **Ders dosyası uyarısı.** Bakım betiği ders dosyasını 40 KB'de "arşive taşı" diye bildiriyordu. Açılışta her bölümün yalnız son dersleri yüklendiği için dosyanın boyutu yük değildir: eşik 120 KB oldu ve mesaj değerli dersin silinmemesini söylüyor.

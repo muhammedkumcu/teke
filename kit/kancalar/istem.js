@@ -6,7 +6,7 @@
 // Söyleyecek bir şey yoksa hiçbir şey eklemez.
 const fs = require("fs");
 const path = require("path");
-const { girdiOku, projeKoku, ayarOku, baglamEkle, guvenli, rolAyrinti, rolSatiri, rolBasligi, rolAcik, metindenRol, devirMesajiMi, devirleBasliyor, durumOku, durumYaz, baglamOlc, baglamHaberi, katla, belgeAdi, bekleyenler, kullanicidanMi, paket, m } = require("./ortak");
+const { girdiOku, projeKoku, ayarOku, baglamEkle, guvenli, rolAyrinti, rolSatiri, rolBasligi, rolAcik, metindenRol, devirMesajiMi, devirleBasliyor, durumOku, durumYaz, baglamOlc, baglamHaberi, katla, belgeAdi, bekleyenler, kullanicidanMi, koruDosyasi, paket, m } = require("./ortak");
 
 // Mesajın tamamı bir "sürdür" sözü mü: devam, devam et, tamam devam, sürdür, kaldığın yerden devam… ("devam etme",
 // "neden devam etmedin" gibi içinde yalnızca "devam" geçen mesajlar sayılmaz). katla() sonrası metne uygulanır.
@@ -48,9 +48,21 @@ guvenli(async () => {
     }
   }
   const rol = d.rol || "orkestrator";
+  const temizlendi = !!d.temizlendi;
+  if (d.rol) delete d.temizlendi; // rol öğrenildi: not (varsa) aşağıda bir kez gösterilir
   if (g.transcript_path) d.kayit = g.transcript_path;
   if (rol !== "orkestrator" && rol !== onceki) {
     p.push(m("istem.rol", "[teke] Bu oturumun rolü: {rol}. Kullanıcıya soru sorma; sorun olursa orkestratöre SORU: mesajı gönder. Betiğin reddettiği komutu çalıştırma, raporunda yaz. Kayıt belgelerini (durum, karar, ders) orkestratör yazar; proje yasası bir belgeyi sana yazdırıyorsa o geçerlidir. Raporunu iş tarifinin sonuna yaz ve orkestratöre RAPOR: mesajı gönder.", { rol: paket(kok).rolAdlari[rol] }));
+    // Temizlenen oturum rolünü bu mesajla öğrendi: açılışta rolünün notu yüklenememişti, şimdi gösterilir.
+    // Yeni açılan oturumda gösterilmez (orada duran not eski bir işten kalmış olabilir; gerekirse iş tarifi söyler).
+    const koru = !onceki && temizlendi && koruDosyasi(kok, ayar, rol);
+    if (koru) {
+      const gun = Math.floor((Date.now() - koru.z) / 86400000);
+      p.push(m("istem.koru", "[teke] Oturumun temizlendi. Rolünün notu var: {yol} ({zaman} yazıldı). Sana gönderilen iş tarifi esastır; not bu işle ilgiliyse kaldığın yer oradadır, eski bir işten kalmışsa yalnız bağlam için oku.", {
+        yol: path.relative(kok, koru.yol).replace(/\\/g, "/"),
+        zaman: gun < 1 ? m("ac.bugun", "bugün") : m("ac.yas.gun", "{n} gün önce", { n: gun }),
+      }));
+    }
   }
   // Rol bilinmiyor (kit kurulmadan önce açılmış, compact edilmiş oturum): bir kez söylenir, oturum rolünü kendisi kaydeder.
   if (!d.rol && !d.rolSoruldu) {

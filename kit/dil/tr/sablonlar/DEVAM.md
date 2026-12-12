@@ -8,7 +8,7 @@
 1. Henüz iş başlamadı.
 
 ## BEKLEYENLER (kullanıcıdan beklenen soru, karar, onay, deneme; yoksa "yok")
-> Her satır: `- (durduruyor | durdurmuyor) <soru ya da istek> — <neyi bekletiyor ya da hangi varsayımla sürülüyor> · <soruldu GG.AA | henüz sorulmadı>`. Madde cevaplanınca, kullanıcı vazgeçince ya da geçersiz kalınca silinir.
+> Her satır: `- (durduruyor | durdurmuyor) <soru ya da istek> — <neyi bekletiyor ya da hangi varsayımla sürülüyor> · <soruldu GG.AA | henüz sorulmadı>`. Madde cevaplanınca, kullanıcı vazgeçince ya da geçersiz kalınca silinir. Yalnız cevabı beklenen şeyler yazılır; soru sormadan doldurduğun ayrıntı buraya girmez (iş kapanışında bir kez söylenir).
 - yok
 
 ## HEDEFLER VE SAYILAR (kullanıcının verdiği; aynen)

@@ -17,4 +17,4 @@ description: Oturumun bağlamı dolmadan önceki hazırlık. KORU dosyasını ya
 4. İste:
    - Orkestratörsen yanıtının İLK satırı: "Bu oturumda `/compact` yaz, sonra `devam` yaz." Başka metin kopyalatma.
    - Kod ya da tasarım oturumuysan: raporunu yaz ve orkestratöre `RAPOR: <ad> kısmen` mesajında `COMPACT GEREK` de; dur.
-5. Compact sonrası: bağlama kendiliğinden eklenen "[teke]" özetini ve KORU içeriğini oku, tarifte yazan skill'leri yeniden yükle, orkestratörsen bekleyenler listesini kullanıcıya iki grupta göster (kod ya da tasarım oturumuysan cevabı gelmemiş sorunu orkestratöre yeniden gönder), kaldığın tek adımdan sür.
+5. Compact ya da temizleme sonrası: bağlama kendiliğinden eklenen "[teke]" özetini ve KORU içeriğini oku, tarifte yazan skill'leri yeniden yükle, orkestratörsen bekleyenler listesini kullanıcıya iki grupta göster (kod ya da tasarım oturumuysan cevabı gelmemiş sorunu orkestratöre yeniden gönder), kaldığın tek adımdan sür.
